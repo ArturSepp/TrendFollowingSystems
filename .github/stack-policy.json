@@ -9,6 +9,7 @@
   "forbidden": [
     "bbg_fetch",
     "factorlasso",
+    "factormodels",
     "goal_based_allocation",
     "optimalportfolios",
     "option_chain_analytics",
