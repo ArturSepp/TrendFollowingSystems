@@ -11,7 +11,7 @@ futures evidence in Python for quantitative researchers and practitioners**
 It is a research and replication library, not a broker integration or general-purpose execution
 engine; portfolio analytics and reporting are delegated to `qis`.
 
-**Install from this checkout** `python -m pip install .` · **Import:** `trendfollowing` · **Status:** Beta
+**Install** `python -m pip install trendfollowing==2.0.0` · **Import** `trendfollowing` · **Status** Beta
 
 [![PyPI](https://img.shields.io/pypi/v/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
 [![Python](https://img.shields.io/pypi/pyversions/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
@@ -74,8 +74,8 @@ engine; portfolio analytics and reporting are delegated to `qis`, option-chain w
 
 ## Installation
 
-Once 2.0.0 is published, use `python -m pip install trendfollowing==2.0.0`.
-To install the candidate now, run this in the source checkout.
+Install version 2.0.0 from PyPI with `python -m pip install trendfollowing==2.0.0`.
+To install from source, run the following command in the repository root.
 
 ```bash
 python -m pip install .
