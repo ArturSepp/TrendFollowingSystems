@@ -26,6 +26,7 @@ QUICKSTART_SCRIPT = (
     "64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05/examples/quickstart.py"
 )
 QUICKSTART_ROOTS = (DEFAULT_ROOT, DEFAULT_ROOT.replace("/latest/", "/stable/"))
+QUICKSTART_POLL_INTERVAL = 30.0
 PAGE_PATHS = {
     "landing": ("", ""),
     "quickstart": ("quickstart.html", "quickstart.html"),
@@ -530,10 +531,18 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--quickstarts", action="store_true",
         help="Check released instructions on latest and stable",
     )
+    parser.add_argument(
+        "--wait-for-deploy", type=int, default=0, metavar="SECONDS",
+        help="Retry the published quickstart checks during this deployment window",
+    )
     parser.add_argument("--attempts", type=int, default=3, help="Bounded attempts per URL")
     parser.add_argument("--retry-delay", type=float, default=1.0, help="Seconds between attempts")
     parser.add_argument("--timeout", type=float, default=15.0, help="Seconds per HTTP request")
     args = parser.parse_args(argv)
+    if args.wait_for_deploy < 0:
+        parser.error("--wait-for-deploy must be non-negative")
+    if args.wait_for_deploy and not args.quickstarts:
+        parser.error("--wait-for-deploy requires --quickstarts")
     if args.attempts < 1:
         parser.error("--attempts must be at least 1")
     if args.retry_delay < 0:
@@ -550,7 +559,15 @@ def main(argv: list[str] | None = None) -> int:
     options = dict(attempts=args.attempts, retry_delay=args.retry_delay, timeout=args.timeout)
     label = "Read the Docs quickstarts" if args.quickstarts else "deployed documentation audit"
     if args.quickstarts:
-        errors, summary = audit_quickstarts(**options)
+        deadline = time.monotonic() + args.wait_for_deploy
+        while True:
+            errors, _ = audit_quickstarts(**options)
+            remaining = deadline - time.monotonic()
+            if not errors or remaining <= 0:
+                break
+            delay = min(QUICKSTART_POLL_INTERVAL, remaining)
+            print(f"Quickstart check pending. Retrying in {delay:.0f}s.", flush=True)
+            time.sleep(delay)
     else:
         errors, summary = audit_site(root=args.root, **options)
     if errors:

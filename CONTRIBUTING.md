@@ -119,7 +119,8 @@ pin, Python version, Pillow requirement and canonical example link. A successful
 still serve stale instructions when its source branch or tag predates the correction.
 
 The **External documentation health** workflow checks both published quickstarts daily, on
-relevant pushes to `main`, and on manual dispatch. Run the same check locally with:
+relevant pushes to `main`, and on manual dispatch. Push runs retry for up to ten minutes to
+give Read the Docs time to publish both channels. Run the check locally with:
 
 ```console
 python tools/check_deployed_docs.py --quickstarts

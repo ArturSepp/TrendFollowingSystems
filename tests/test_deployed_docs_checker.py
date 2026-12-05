@@ -170,6 +170,40 @@ def test_live_audit_checks_both_channels_and_cli_fails_on_stale_content(monkeypa
     assert visited == [root + 'quickstart.html' for root in audit.QUICKSTART_ROOTS]
 
 
+@pytest.mark.parametrize('deployment_finishes', [True, False])
+def test_quickstart_wait_rechecks_both_channels_and_fails_if_still_stale(
+    monkeypatch, capsys, deployment_finishes,
+) -> None:
+    elapsed = 0.0
+    visited = []
+
+    def sleep(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def fetch(url, attempts, retry_delay, timeout):
+        visited.append(url)
+        html = _quickstart_html()
+        if '/stable/' in url and (not deployment_finishes or elapsed < 30):
+            html = html.replace('trendfollowing==2.0.0', 'trendfollowing==1.4.0')
+        return audit.FetchResult(url, url, 200, {'content-type': 'text/html'}, html)
+
+    monkeypatch.setattr(audit.time, 'monotonic', lambda: elapsed)
+    monkeypatch.setattr(audit.time, 'sleep', sleep)
+    monkeypatch.setattr(audit, '_fetch', fetch)
+    assert audit.main(['--quickstarts', '--wait-for-deploy', '45']) == (
+        0 if deployment_finishes else 1
+    )
+    urls = [root + 'quickstart.html' for root in audit.QUICKSTART_ROOTS]
+    assert visited == urls * (2 if deployment_finishes else 3)
+    assert elapsed == (30 if deployment_finishes else 45)
+    stderr = capsys.readouterr().err
+    if deployment_finishes:
+        assert not stderr
+    else:
+        assert f'{urls[1]}: install: expected every TFS command to pin 2.0.0' in stderr
+
+
 @pytest.mark.parametrize('failure', ['unavailable', 'redirect', 'not-html', 'status'])
 def test_live_audit_fails_closed_but_still_checks_second_channel(monkeypatch, failure) -> None:
     visited = []
