@@ -124,7 +124,7 @@ currency X is converted to USD by scaling the local return with the exchange-rat
 $r_t=(s_t^{\ast}/s_{t-1}^{\ast}-1)(x_t/x_{t-1})$, where $s_t^{\ast}$ is the local price and
 $x_t$ the USD value of one unit of X (Sepp and Lucic, 2026, Section 2).
 
-The packaged dataset stores prices built from these returns, and each consumer states its return
+The paper’s historical panel stores prices built from these returns, and each consumer states its return
 basis when it converts prices back: the closed forms and the American and TSMOM runners use simple
 returns, while the European runner uses log returns $\log(1+r_t)$ both for its signal and for its
 P&L. The [European system chapter](european_system.md) quantifies the difference.

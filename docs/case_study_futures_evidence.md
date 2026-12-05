@@ -37,7 +37,7 @@ The study asks four questions of 84 liquid futures contracts:
 
 ## Study design and data
 
-- **Universe and data.** The 84 contracts of the [packaged dataset](futures_universe_and_costs.md)
+- **Universe and data.** The 84 contracts of the [historical panel](futures_universe_and_costs.md)
   in seven asset classes, daily from July 1959 to 10 July 2026, as continuous USD excess returns.
 - **Costs.** One-way volume costs by asset class and period following Exhibit B1 of Hurst, Ooi and
   Pedersen (2017); the proportional model excludes market impact.
@@ -65,7 +65,7 @@ The study asks four questions of 84 liquid futures contracts:
 
 | Element | Paper | Package |
 |---|---|---|
-| Data | 84 contracts, prices, costs, benchmarks | `trendfollowing.universe.load_data()` |
+| Licensed inputs via `TF_RESOURCE_PATH` | 84 contracts, prices, costs, benchmarks | `trendfollowing.universe.load_data()` |
 | European system | LS(250,20), volatility span 33 | `trendfollowing.systems.european.run_european_tf_system(long_span=250, short_span=20, vol_span=33, ...)` |
 | American system | spans 250 and 20, $\omega=p=5$ | `trendfollowing.systems.american.run_american_system(long_span=250, short_span=20, signal_atr_multiplier=5.0, stop_loss_atr_multiplier=5.0, ...)` |
 | TSMOM system | $L=10$, $M=10$ | `trendfollowing.systems.tsmom.run_tsmom_system(num_ra_returns=10, num_periods=10, ...)` |

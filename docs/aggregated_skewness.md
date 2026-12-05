@@ -147,7 +147,7 @@ $1-\nu^2=4N/(N+1)^2$, $T^{\ast}=x^{\ast}(N+1)^2/(4N)\approx x^{\ast}(N+1)/4$. $\
 Figure 7.5 of Sepp and Lucic (2026). Panel (A) confirms the closed form at every span and horizon.
 Panel (B) shows that the process changes the profile at short horizons only. Panel (C) applies the
 gross single-filter European system with a span of 100 days to the 84 futures contracts of the
-packaged dataset: the cross-sectional median of the standardised sample skewness of overlapping
+study dataset: the cross-sectional median of the standardised sample skewness of overlapping
 $T$-day sums attains 2.33 at 55 days against the closed-form 2.35, and the interquartile range is
 positive at every horizon. The figure is produced by
 `papers/tf_systems/replication/aggregated_skewness_fig.py`.

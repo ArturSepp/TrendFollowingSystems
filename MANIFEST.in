@@ -5,3 +5,5 @@ prune src/trendfollowing/*/*/*/run_local
 prune papers
 prune agents
 prune resources
+prune src/trendfollowing/resources
+global-exclude *.csv

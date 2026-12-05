@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trendfollowing"
-version = "1.4.0"
+version = "2.0.0"
 description = "Closed-form trend-following analytics, reference system implementations, and reproducible futures evidence in Python for quantitative researchers and practitioners"
 readme = "README.md"
 license = "MIT"
@@ -86,6 +86,7 @@ Paper = "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3167787"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
+include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -98,7 +99,7 @@ exclude = [
 ]
 
 [tool.setuptools.package-data]
-trendfollowing = ["settings.yaml", "resources/futures/*.csv"]
+trendfollowing = ["settings.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

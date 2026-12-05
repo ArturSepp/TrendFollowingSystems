@@ -2,8 +2,8 @@
 myst:
   html_meta:
     description: >-
-      Install trendfollowing from PyPI: supported Python versions, runtime dependencies including
-      qis, the packaged futures dataset, the documentation extra, a development checkout with the
+      Install trendfollowing from source, with supported Python versions, runtime dependencies including
+      qis, external futures data, the documentation extra, a development checkout with the
       test and lint groups, and a one-line check of the installation.
 ---
 
@@ -14,17 +14,20 @@ myst:
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-The package installs with one command, includes the 84-contract futures dataset of the paper, and
-needs no network access, data licence or credentials after installation. The analytical layer and
-the Monte Carlo verification need no data at all.
+The 2.0.0 examples run offline on synthetic inputs. Historical backtests require
+data licensed for your intended use. The analytical layer and Monte Carlo
+verification run without market data.
 
-## Install from PyPI
+## Install from this checkout
+
+Run this in the repository root. After publication, the equivalent package command
+is `python -m pip install trendfollowing==2.0.0`.
 
 ```console
-python -m pip install trendfollowing
+python -m pip install .
 ```
 
-The distribution and import names are both `trendfollowing`. Version 1.4.0 requires
+The distribution and import names are both `trendfollowing`. Version 2.0.0 requires
 Python 3.11 or newer and patched Pillow 13.0.0 or newer. Earlier releases retain the
 requirements in their package metadata. Continuous integration runs Linux on Python 3.11 to 3.14
 and Windows and macOS on 3.12; Read the Docs builds with Python 3.12.
@@ -56,21 +59,19 @@ The command prints the installed version and the closed-form Sharpe ratio of a 6
 an AR(1) with $\phi=0.05$, approximately 0.200195. The [quickstart](quickstart.md) runs the same
 calculation with explicit conventions.
 
-## The packaged dataset
+## Data for backtests
 
-The wheel installs the futures dataset under `trendfollowing/resources/futures`: daily prices and
-USD returns of 84 contracts from July 1959 to July 2026, the 60/40 and SG Trend benchmarks, the
-volume-based cost schedule and the instrument metadata. Load it with
-`trendfollowing.universe.load_data()`; set the environment variable `TF_RESOURCE_PATH` to a folder
-with the same `tf_system_data_*.csv` files to use another panel. The
-[universe chapter](futures_universe_and_costs.md) documents the files.
+Use `trendfollowing.universe.generate_synthetic_data()` for the offline examples.
+To run historical backtests, set `TF_RESOURCE_PATH` to a directory of licensed CSVs
+and call `trendfollowing.universe.load_data()`. See the
+[external file schema](futures_universe_and_costs.md#implementation-in-trendfollowing).
 
 ## Documentation toolchain
 
 The `docs` extra installs Sphinx, Furo, MyST and the sitemap extension used to build this site:
 
 ```console
-python -m pip install "trendfollowing[docs]"
+python -m pip install ".[docs]"
 ```
 
 ## Development checkout

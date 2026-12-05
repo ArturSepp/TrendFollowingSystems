@@ -1,3 +1,8 @@
+# External market data, including the filenames used by older releases.
+tf_system_data_*.csv
+/src/trendfollowing/resources/futures/
+/resources/futures/
+
 # python
 __pycache__/
 *.pyc

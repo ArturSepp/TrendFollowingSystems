@@ -19,7 +19,7 @@ In scope:
 - Documentation, deterministic examples, packaging, and terminal-free tests
 
 Open an issue before writing code that changes analytical formulas, public signatures, dependency
-floors, the packaged futures universe, or replication orchestration. Performance analytics and
+floors, the external data interface, or replication orchestration. Performance analytics and
 reporting belong in `qis`; do not reimplement them here. Do not submit proprietary data, generated
 figures, backtest output, or changes to published paper values.
 
@@ -49,7 +49,7 @@ python -m pytest tests/test_examples.py -k quickstart -q
 
 ### TF-2: explain the offline data boundary
 
-Owner: TrendFollowingSystems. Edit only `docs/workflows.md` to clarify which workflow uses generated inputs and which uses bundled futures resources. Acceptance: a reader can choose a data-free task without changing resource paths or frozen data.
+Owner: TrendFollowingSystems. Edit only `docs/workflows.md` to clarify which workflow uses generated inputs and which uses licensed historical inputs. Acceptance: a reader can choose a data-free task without changing resource paths or frozen data.
 
 ```console
 python -m pytest tests/test_packaged_resources.py -q
@@ -137,7 +137,7 @@ with a verified released quickstart and align both published channels before acc
 - Add a regression test that fails before a behavioral fix and passes afterwards.
 - Preserve look-ahead, return, annualisation, signal, and volatility-targeting conventions.
 - Verify numerical changes independently; do not update expected values to fit changed output.
-- Do not edit `papers/`, packaged futures resources, `TF_RESOURCE_PATH`, or universe definitions.
+- Keep licensed data outside the checkout. Preserve `papers/`, `TF_RESOURCE_PATH` and the universe definitions.
 - Do not commit generated output, private data, local paths, or development environments.
 - Run the relevant test, lint, documentation, and wheel checks before submitting.
 - Do not bump package or citation versions; releases are handled separately.

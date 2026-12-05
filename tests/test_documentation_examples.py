@@ -8,7 +8,6 @@ their page quotes, so a change in the package that moves a documented value fail
 
 from pathlib import Path
 import re
-import warnings
 
 import pytest
 
@@ -45,8 +44,5 @@ def test_handbook_page_examples_run(page: str) -> None:
     blocks = python_blocks(page)
     assert blocks, f"{page} has no executable python block"
     namespace = {"__name__": f"docs_{Path(page).stem}"}
-    with warnings.catch_warnings():
-        # The CSV reader of the packaged data infers its date format; that is not an error here.
-        warnings.simplefilter("ignore", UserWarning)
-        for index, block in enumerate(blocks):
-            exec(compile(block, f"docs/{page} [python block {index}]", "exec"), namespace)
+    for index, block in enumerate(blocks):
+        exec(compile(block, f"docs/{page} [python block {index}]", "exec"), namespace)

@@ -15,7 +15,7 @@ class Locals(Enum):
 
 
 def run_local(local: Locals) -> None:
-    """Run and report the packaged-universe European system backtest."""
+    """Run the European system on the licensed panel in TF_RESOURCE_PATH."""
     if local == Locals.SIMPLE_BACKTEST:
         # load universe prices and volume costs
         prices, volume_costs, benchmark_prices, descriptive_df, group_order = load_data()

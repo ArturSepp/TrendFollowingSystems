@@ -25,7 +25,8 @@ is the replication package.
 - [Browse the replication modules](https://github.com/ArturSepp/TrendFollowingSystems/tree/main/papers/tf_systems/replication).
 - [Cite the software and paper](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-The wheel contains the immutable futures inputs used by the public examples. Frozen paper caches remain in the source checkout under
+Public examples generate synthetic inputs. Empirical exhibits require licensed inputs via
+`TF_RESOURCE_PATH`. Frozen paper caches remain in the source checkout under
 `papers/tf_systems/replication/data/reference/`; new caches and generated outputs
 go to the external runtime. Neither is installed as package resources. See the replication guide before regenerating exhibits.
 

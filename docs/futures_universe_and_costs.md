@@ -2,10 +2,10 @@
 myst:
   html_meta:
     description: >-
-      The futures universe packaged with trendfollowing: 84 liquid contracts in seven asset
+      The empirical futures universe of Sepp and Lucic (2026) covers 84 liquid contracts in seven asset
       classes from July 1959 to July 2026, the continuous-series and USD conventions, the 60/40
       and SG Trend benchmarks, the volume-based cost schedule by asset class and period, and the
-      load_data interface with its resource override.
+      external CSV schema for licensed data.
 ---
 
 # The futures universe and cost schedule
@@ -15,7 +15,7 @@ myst:
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-The empirical evidence of the handbook comes from one dataset, installed with the package: daily
+The empirical evidence of the handbook uses daily
 prices of 84 liquid futures contracts across equity, bond, short-rate, currency and commodity
 markets from July 1959 to July 2026, two benchmarks, a volume-based transaction-cost schedule and
 instrument metadata. This chapter documents what the dataset contains, the conventions under which
@@ -23,16 +23,10 @@ its series were built, the cost model the backtests apply, and the interface tha
 
 ## Overview
 
-The dataset supports three uses: the paper's empirical exhibits, the maintained examples, and
-user research that needs a realistic multi-asset futures panel without a data licence or network
-access. It is immutable: published backtests and the tests of the package depend on its bytes, and
-`TF_RESOURCE_PATH` substitutes another folder rather than editing it. The chapter covers:
-
-1. the universe and its asset classes;
-2. continuous series, excess returns and USD conversion;
-3. the benchmarks;
-4. the cost schedule and its conversion to costs per unit of volatility;
-5. the loading interface.
+TFS 2.0.0 excludes the historical files. Empirical replication requires a licensed
+copy of the study inputs in an external folder. Set `TF_RESOURCE_PATH` to that folder.
+For offline examples, `generate_synthetic_data()` creates four fictitious contracts and
+a synthetic 60/40 benchmark entirely in memory.
 
 ## Inputs, notation, and assumptions
 
@@ -91,7 +85,7 @@ their returns, not their levels, across contracts.
   84% quantiles.
 - **SG Trend**: the SG Trend Index (Bloomberg `NEIXCTAT Index`), which tracks the ten largest
   trend-following CTAs, from 31 December 1999. It reports funded programmes including interest
-  income, while the packaged contracts and the 60/40 benchmark are excess returns; comparisons
+  income, while the study contracts and the 60/40 benchmark are excess returns; comparisons
   therefore modestly favour the index.
 
 ### The cost schedule
@@ -121,64 +115,28 @@ short-memory break-even costs lie.
 
 ## Worked example
 
-The block loads the packaged dataset, checks the universe against Table 7.1, rebuilds the cost
-panel from the schedule and the 60/40 benchmark from its definition, and restricts a load to a
-period and two tickers.
+This example checks the simulated panel and applies the paper’s cost schedule on
+three dates. It uses no historical observations.
 
 ```python
-import warnings
-
 import numpy as np
 import pandas as pd
-import qis
-from trendfollowing.local_path import get_universe_data_path
-from trendfollowing.universe import COST_STRUCTURE, get_costs, load_data
+from trendfollowing.universe import generate_synthetic_data, get_costs
 
-with warnings.catch_warnings():  # the CSV reader infers the date format
-    warnings.simplefilter('ignore', UserWarning)
-    prices, volume_costs, benchmark_prices, descriptive_df, group_order = load_data()
+prices, costs, benchmarks, metadata, groups = generate_synthetic_data()
+assert prices.columns.equals(metadata.index)
+assert costs.shape == prices.shape
+assert list(benchmarks.columns) == ['Synthetic 60/40']
+assert set(metadata.group_data) <= set(groups)
 
-# the panel and the seven asset classes of Table 7.1
-assert prices.shape == (17487, 84) and volume_costs.shape == prices.shape
-assert prices.index[0] == pd.Timestamp('1959-07-02') and prices.index[-1] == pd.Timestamp('2026-07-10')
-assert (prices.apply(lambda s: s.last_valid_index()) == prices.index[-1]).all()
-assert group_order == ['Equities', 'Bonds', 'STIR', 'FX', 'Energy', 'Metals', 'Agriculture']
-counts = descriptive_df['group_data'].value_counts()
-assert counts.to_dict() == {'Equities': 21, 'Agriculture': 20, 'Bonds': 16, 'FX': 10, 'Energy': 7,
-                            'Metals': 6, 'STIR': 4}
-earliest = prices.apply(lambda s: s.first_valid_index()).groupby(descriptive_df['group_data']).min()
-assert earliest.dt.strftime('%Y-%m').to_dict() == {
-    'Agriculture': '1959-07', 'Bonds': '1962-01', 'Energy': '1986-07', 'Equities': '1962-01',
-    'FX': '1971-09', 'Metals': '1975-01', 'STIR': '1989-06'}
-
-# the cost panel is the schedule mapped by asset class and period
-rebuilt = get_costs(prices=prices, group_data=descriptive_df['group_data'])
-np.testing.assert_array_equal(rebuilt.to_numpy(), volume_costs.to_numpy())
-assert len(COST_STRUCTURE) == 3
-for date, equity, bond, commodity in (('1985-06-28', 0.0034, 0.0006, 0.0058),
-                                      ('1997-06-30', 0.0011, 0.0002, 0.0019),
-                                      ('2015-06-30', 0.0006, 0.0001, 0.0010)):
-    row = volume_costs.loc[date]
-    np.testing.assert_allclose([row['ES1 Index'], row['TY1 Comdty'], row['CL1 Comdty']],
-                               [equity, bond, commodity])
-
-# the 60/40 benchmark is a quarterly rebalanced qis portfolio of ES1 and TY1
-sixty_forty = qis.backtest_model_portfolio(prices=prices[['ES1 Index', 'TY1 Comdty']],
-                                           weights=np.array([0.6, 0.4]),
-                                           rebalancing_freq='QE').get_portfolio_nav()
-packaged = benchmark_prices['60/40 Equity/Bond'].dropna()
-joined = pd.concat([sixty_forty, packaged], axis=1).dropna()
-np.testing.assert_allclose(joined.iloc[:, 0] / joined.iloc[0, 0], joined.iloc[:, 1] / joined.iloc[0, 1],
-                           rtol=1e-12)
-assert benchmark_prices['SG Trend'].first_valid_index() == pd.Timestamp('1999-12-31')
-
-# a restricted load: one decade, two contracts
-with warnings.catch_warnings():
-    warnings.simplefilter('ignore', UserWarning)
-    subset = load_data(time_period=qis.TimePeriod('2000-01-01', '2010-12-31'),
-                       tickers=['ES1 Index', 'TY1 Comdty'])
-assert subset[0].shape == (2870, 2) and subset[3].shape == (2, 2)
-assert get_universe_data_path().rstrip('\\/').endswith('futures')
+dates = pd.to_datetime(['1985-06-28', '1997-06-30', '2015-06-30'])
+panel = pd.DataFrame(100.0, index=dates, columns=metadata.index)
+schedule = get_costs(panel, metadata.group_data)
+np.testing.assert_allclose(schedule[['SIM_EQ', 'SIM_BD', 'SIM_MT']], [
+    [0.0034, 0.0006, 0.0058],
+    [0.0011, 0.0002, 0.0019],
+    [0.0006, 0.0001, 0.0010],
+])
 ```
 
 ## Implementation in trendfollowing
@@ -188,16 +146,49 @@ assert get_universe_data_path().rstrip('\\/').endswith('futures')
 | Load the dataset | prices, volume costs, benchmarks, metadata, group order | `trendfollowing.universe.load_data(time_period=None, tickers=None)` |
 | Cost schedule | three periods by seven asset classes | `trendfollowing.universe.COST_STRUCTURE` |
 | Cost panel | the schedule mapped onto a price panel | `trendfollowing.universe.get_costs(prices, group_data)` |
-| Data folder | installed resources or `TF_RESOURCE_PATH` | `trendfollowing.local_path.get_universe_data_path()` |
+| Data folder | `TF_RESOURCE_PATH` | `trendfollowing.local_path.get_universe_data_path()` |
 | Regenerate the dataset | Bloomberg and a private data layer; maintainers only | `trendfollowing.universe.generate_data()` |
 
 The data layer lives in
 [universe.py](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/src/trendfollowing/universe.py)
-and the files in
-[resources/futures](https://github.com/ArturSepp/TrendFollowingSystems/tree/main/src/trendfollowing/resources/futures):
-`tf_system_data_prices.csv`, `_usd_returns.csv`, `_volume_costs.csv`, `_benchmark_prices.csv`,
-`_descriptive_df.csv`, and the OHLC files of `ES1`, `GC1` and `TY1`. CSV loading goes through
-`qis.load_df_dict_from_csv`.
+and reads three dated panels via QIS and one ticker-indexed metadata file. Save them with a
+header and an index in the first column, as produced by `DataFrame.to_csv`.
+
+| Required filename | Row index | Remaining columns |
+|---|---|---|
+| `tf_system_data_prices.csv` | ISO dates (`YYYY-MM-DD`) | Continuous positive price levels, one column per ticker. Preserve missing prices before inception. |
+| `tf_system_data_volume_costs.csv` | Same dates as prices | Same tickers in the same order, one-way cost fractions per unit of turnover. |
+| `tf_system_data_benchmark_prices.csv` | ISO dates | Benchmark levels. Paper scripts expect `60/40 Equity/Bond` and `SG Trend`. |
+| `tf_system_data_descriptive_df.csv` | Tickers in price-column order | `group_data` (asset class) and `names` (display name). |
+
+The ATR comparison additionally reads `tf_system_data_ohlc_es1.csv`,
+`tf_system_data_ohlc_ty1.csv` and `tf_system_data_ohlc_gc1.csv`, indexed by ISO date
+with `PX_OPEN`, `PX_HIGH`, `PX_LOW` and `PX_LAST` columns.
+`load_data()` does not require OHLC or a separate `tf_system_data_usd_returns.csv`.
+
+Set the path in the shell that runs the replication.
+
+```powershell
+$env:TF_RESOURCE_PATH = 'C:\licensed-data\futures'
+```
+
+```bash
+export TF_RESOURCE_PATH="/path/to/licensed/futures"
+```
+
+With the external inputs in place, select the dates and tickers you need.
+
+<!-- docs-test: skip -->
+```python
+import qis
+from trendfollowing.universe import load_data
+
+prices, costs, benchmarks, metadata, groups = load_data(
+    time_period=qis.TimePeriod("2005-01-01", "2026-06-30"),
+    tickers=["ES1 Index", "TY1 Comdty"],
+)
+```
+
 API reference: {py:func}`trendfollowing.universe.load_data`,
 {py:func}`trendfollowing.universe.get_costs` and
 {py:func}`trendfollowing.local_path.get_universe_data_path`.
@@ -208,16 +199,15 @@ Contract details:
   group_order)`. `time_period` restricts the three time series; `tickers` restricts the prices,
   the costs and the metadata, not the benchmarks.
 - `TF_RESOURCE_PATH` is read when `load_data` is called, so changing it needs no new process. The
-  folder must contain the same `tf_system_data_*.csv` files.
+  loader raises `FileNotFoundError` for an unset path or a missing required file.
 - `get_costs` assigns each period up to and including its end date and then starts the next
   period on that same date, so a period's last day takes the following period's rate: 31 December
   1992 carries the 1993–2002 costs.
 - `generate_data` requires `TF_RESOURCE_PATH`, Bloomberg access and a private package; it is not
   part of the public workflow.
 
-> **Pitfall.** Writing new or modified files into the installed `resources/futures` folder breaks
-> the reproducibility of every published backtest and of the package tests. Point
-> `TF_RESOURCE_PATH` to a separate folder instead.
+> **Pitfall.** The synthetic example cannot reproduce the paper’s empirical figures.
+> For replication, match the historical panel, benchmark histories, roll convention and costs.
 
 ## Interpretation and limitations
 
@@ -227,8 +217,8 @@ Contract details:
   changes composition over time.
 - The cost model is proportional and ignores market impact, roll timing and slippage beyond the
   schedule; it is representative of medium-to-slow systems, not of fast or large programmes.
-- A fixed end date does not freeze the vendor history from which the files were built; the
-  packaged bytes, not a re-download, define the published results.
+- A fixed end date does not freeze the vendor history from which the files were built; record the
+  source, vintage and checksums of the licensed files used for replication.
 
 ## See also
 
