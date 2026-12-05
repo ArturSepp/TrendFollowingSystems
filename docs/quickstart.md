@@ -2,13 +2,13 @@
 myst:
   html_meta:
     description: >-
-      Install trendfollowing from source and compute two closed-form Sharpe ratios offline,
+      Install trendfollowing 2.0.0 from PyPI and compute two closed-form Sharpe ratios offline,
       AR(1) and ARFIMA, with the 260-day, zero-drift, single-filter conventions stated.
 ---
 
 # Quickstart
 
-*Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-08-16](https://github.com/ArturSepp/TrendFollowingSystems/commit/1bceb64e2e10fa0014d10f4fbb69c84ece61f667)*
+*Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-08-16](https://github.com/ArturSepp/TrendFollowingSystems/commit/9bd68c2852327d77e79883a15cec6532792f0489)*
 
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
@@ -29,7 +29,8 @@ The examples in this checkout use closed forms or synthetic data.
 
 You can install **trendfollowing 2.0.0** on
 **Python 3.11** or newer and download just the standalone quickstart script.
-These PowerShell commands pin the package version and the script revision.
+Use a fresh Python environment and run these PowerShell commands from a working
+directory outside the source checkout. The commands pin the package and script.
 
 ```powershell
 python --version
@@ -40,8 +41,21 @@ python quickstart.py
 ```
 
 The checks should report trendfollowing 2.0.0 and Pillow 13.0.0 or newer.
+The import path should point to the environment's `site-packages`.
 Installation and the script download need internet access. The calculation
 runs offline and may compile Numba kernels the first time.
+
+### Verified on Windows
+
+On 5 December 2026, a clean PyPI install on **CPython 3.11.16** installed
+**trendfollowing 2.0.0** and **Pillow 13.0.0**, meeting the patched Pillow minimum.
+`pip check` reported no broken requirements. The published script ran outside the
+source checkout and produced these annualized Sharpe ratios:
+
+| Model | Annualized Sharpe |
+| --- | ---: |
+| AR(1) | `0.200195` |
+| ARFIMA(0,d,0) | `0.288820` |
 
 [Stable documentation](https://trendfollowingsystems.readthedocs.io/en/stable/)
 tracks the released version. The
@@ -58,11 +72,10 @@ cannot silently drift:
 :caption: examples/quickstart.py
 ```
 
-The first line reports the installed package version. With the script's fixed parameters, the
-AR(1) annualized Sharpe is `0.200195` and the ARFIMA(0,d,0) annualized Sharpe is `0.288820`.
-Both are deterministic closed forms: they require no network or dataset, write no files, and
-open no GUI. The stated convention is 260 trading days per year, zero underlying drift, and a
-single 63-day EWMA filter. Change `PHI`, `D`, or `LONG_SPAN` first when exploring assumptions.
+The first line reports the installed package version. Both results are deterministic closed
+forms and require no network or dataset. The script writes no files and opens no GUI. It uses
+260 trading days per year, zero underlying drift, and a single 63-day EWMA filter. Change `PHI`,
+`D`, or `LONG_SPAN` first when exploring assumptions.
 
 The package depends on `qis` for portfolio analytics and reporting. Continue with the
 {doc}`maintained example workflows <workflows>` for
