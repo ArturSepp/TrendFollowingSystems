@@ -18,12 +18,12 @@ import xml.etree.ElementTree as ET
 DEFAULT_ROOT = "https://trendfollowingsystems.readthedocs.io/en/latest/"
 # Advance this contract only with a verified released quickstart and both deployed channels.
 QUICKSTART_VERSION = "2.0.0"
-STABLE_QUICKSTART_VERSION = "1.4.0"
+STABLE_QUICKSTART_VERSION = "2.0.0"
 QUICKSTART_PYTHON = "3.11"
 QUICKSTART_PILLOW = "13.0.0"
 QUICKSTART_SCRIPT = (
     "https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/"
-    "2248d9bf866c3b2067c2e4ad1ef9cf7121d80fc5/examples/quickstart.py"
+    "64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05/examples/quickstart.py"
 )
 QUICKSTART_ROOTS = (DEFAULT_ROOT, DEFAULT_ROOT.replace("/latest/", "/stable/"))
 PAGE_PATHS = {

@@ -94,7 +94,7 @@ def _quickstart_html() -> str:
 <p>Verified setup: <strong>trendfollowing 2.0.0</strong> on <strong>Python 3.11</strong>.</p>
 <p>Requires patched Pillow 13.0.0 or newer.</p>
 <pre>python -m pip install <span>"trendfollowing==2.0.0"</span>
-Invoke-WebRequest 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/2248d9bf866c3b2067c2e4ad1ef9cf7121d80fc5/examples/quickstart.py'
+Invoke-WebRequest 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05/examples/quickstart.py'
 python quickstart.py</pre>
 </article></main>"""
 
@@ -112,6 +112,8 @@ def test_quickstart_audit_accepts_syntax_highlighting_and_current_source() -> No
 
 
 def test_quickstart_audit_accepts_distinct_latest_and_stable_versions(monkeypatch) -> None:
+    monkeypatch.setattr(audit, 'STABLE_QUICKSTART_VERSION', '1.4.0')
+
     def fetch(url, attempts, retry_delay, timeout):
         html = _quickstart_html()
         if '/stable/' in url:
@@ -128,8 +130,8 @@ def test_quickstart_audit_accepts_distinct_latest_and_stable_versions(monkeypatc
     ('trendfollowing==2.0.0', 'trendfollowing==1.3.1', 'install'),
     ('trendfollowing==2.0.0', 'trendfollowing', 'install'),
     ('Pillow 13.0.0', 'Pillow 12.3.0', 'Pillow'),
-    ('2248d9bf866c3b2067c2e4ad1ef9cf7121d80fc5', 'main', 'script'),
-    ('2248d9bf866c3b2067c2e4ad1ef9cf7121d80fc5',
+    ('64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05', 'main', 'script'),
+    ('64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05',
      'b1d75d974dc1f08c63fd9763f84147779090e3bc', 'script'),
 ])
 def test_quickstart_audit_rejects_stale_instructions(old, new, error_fragment) -> None:

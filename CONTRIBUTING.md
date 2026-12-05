@@ -104,7 +104,7 @@ the `docs` extra for Read the Docs.
 
 Read the Docs `latest` builds `main`. The `stable` channel builds the maintained `stable`
 branch, which contains the current released package code and reviewed documentation corrections.
-The current baseline is TFS 1.4.0 on Python 3.11, with Pillow 13.0.0 or newer.
+The current baseline is TFS 2.0.0 on Python 3.11, with Pillow 13.0.0 or newer.
 Read the Docs supports this explicit branch through its
 [custom stable version convention](https://docs.readthedocs.com/platform/stable/versions.html).
 
