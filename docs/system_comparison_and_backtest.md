@@ -4,7 +4,7 @@ myst:
     description: >-
       Choose and backtest the European, American and TSMOM reference systems of trendfollowing:
       position rules, the common input and output contract, costs, volatility targeting, caps,
-      warmup, timing, the packaged universe and the verification catalogue.
+      warmup, timing, external data and the verification catalogue.
 ---
 
 # Compare and backtest the three systems
@@ -40,7 +40,7 @@ or the variance-preserving difference between a long and a short EWMA.
 
 Each runner accepts `prices`, a pandas `DataFrame` with a `DatetimeIndex` and one futures price
 series per column. Pass price levels, not a return matrix. Missing histories and ragged starts in
-the packaged panel are retained so each instrument begins when its data becomes available.
+the historical panel are retained so each instrument begins when its data becomes available.
 
 All three runners return
 `trendfollowing.systems.backtest_utils.BacktestOutputs`. Its fields have these units:
@@ -64,7 +64,7 @@ then computes an arithmetic simple-return performance summary from
 
 `volume_costs` is either a scalar or a `DataFrame` aligned with `prices`.
 It is a one-way fractional cost per unit of absolute weight change: a scalar `0.0020` means 20
-basis points for one unit of exposure turnover. The packaged `volume_costs` panel instead varies
+basis points for one unit of exposure turnover. The historical `volume_costs` panel instead varies
 the rate by date, instrument, and asset class. Net contribution deducts
 `abs(weight[t] - weight[t-1]) * volume_costs[t]`.
 
@@ -115,54 +115,41 @@ cost schedules, parameter selection and portfolio covariance estimation also nee
 inputs.
 For prefix comparisons, retain the original TSMOM rebalance calendar: its block schedule is
 anchored to the supplied index's end, so truncating the index can shift the rebalance phase.
-Record the seed and burn-in rule. The packaged full-history workflow is a paper replication;
+Record the seed and burn-in rule. The historical full-history workflow is a paper replication;
 it is not an out-of-sample trading simulation merely because weight application is lagged.
 
-## Packaged universe and override
+## Historical inputs and synthetic examples
 
-`trendfollowing.universe.load_data` loads the immutable 84-contract futures panel installed in
-the wheel. It returns, in order:
+The paper uses an 84-contract panel spanning July 1959 to July 2026.
+Set `TF_RESOURCE_PATH` to an external folder with the four licensed CSVs described in
+[the data guide](futures_universe_and_costs.md). `trendfollowing.universe.load_data`
+reads the folder at call time and returns prices, aligned volume costs, benchmark
+levels, metadata and asset-group order. You can also pass prices and costs directly
+to a runner. Paper comparisons require the original 60/40 and SG Trend benchmarks.
 
-1. `prices`;
-2. the aligned `volume_costs` panel;
-3. 60/40 and SG Trend `benchmark_prices`;
-4. `descriptive_df` with instrument metadata; and
-5. the seven-asset-class `group_order`.
-
-The panel begins on 1959-07-02 and contains Equities, Bonds, STIR, FX, Energy, Metals, and
-Agriculture histories through July 2026. Loading it requires no network or vendor license.
-
-Set `TF_RESOURCE_PATH` to a local folder containing the same `tf_system_data_*.csv` files to
-override the installed resources. The path is resolved when `load_data()` is called, so changing
-the environment variable does not require a fresh Python process. The override changes the data
-source, not the system formulas. You may also pass a user-supplied price and cost panel directly
-to a runner.
-
-## Run the authoritative empirical root example
+## Run the offline backtest
 
 [`examples/backtest_european_system.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
-is the maintained reusable example. From a core installation and any writable working directory,
-run:
+is the maintained reusable example. With TFS 2.0.0 installed, run it from the checkout.
 
 ```console
 python examples/backtest_european_system.py
 ```
 
-It loads the packaged universe, runs European LS(250,20) with a 33-day volatility estimator, a
-63-day portfolio covariance estimator, a 15% portfolio volatility target, the packaged
-volume-based costs, and a 250-day warmup. The fixed packaged-data result is:
+It calls `trendfollowing.universe.generate_synthetic_data` and runs European LS(250,20)
+on four simulated contracts. The example uses a 33-day volatility span, a 63-day
+covariance span, a 15% portfolio volatility target, one-way costs and a 250-day warmup.
 
 ```text
-sharpe       1.095
+sharpe       0.029
 an_vol       0.152
-an_return    0.166
-max_dd      -0.362
+an_return    0.004
+max_dd      -0.375
 ```
 
-The Sharpe is the annualized arithmetic simple-return ratio with zero cash-rate subtraction and
-sample standard deviation (`ddof=1`). The script writes `example_european_backtest.png` to the
-current directory. These are historical replication outputs, not a forecast or a claim that one
-system dominates the others.
+These are synthetic results after costs and before fees. Sharpe uses annualized
+arithmetic simple returns, zero cash-rate subtraction and sample standard deviation
+(`ddof=1`). The script saves `example_european_backtest.png` in the current directory.
 
 ## Verification catalog
 
@@ -170,10 +157,8 @@ system dominates the others.
 
 - `tests/test_examples.py` runs the authoritative root scripts headlessly and gates their claimed
   output and files.
-- `tests/test_universe.py` gates the 84-contract shape, first date, benchmarks, metadata alignment,
-  and packaged OHLC samples.
-- `tests/test_packaged_resources.py` checks installed resource files, call-time
-  `TF_RESOURCE_PATH` resolution, and the external-only regeneration boundary.
+- `tests/test_universe.py` exercises the external CSV and OHLC loaders with simulated files.
+- `tests/test_packaged_resources.py` checks missing inputs and the explicit path requirement.
 - A wheel audit should import every interface named on this page from the built artifact, not infer
   public names from checkout-only `dir()` side effects.
 

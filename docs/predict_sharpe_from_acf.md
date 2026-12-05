@@ -3,7 +3,7 @@ myst:
   html_meta:
     description: >-
       Explain realised European trend-following Sharpe ratios with sample autocorrelation and
-      drift on the packaged futures: the in-sample attribution workflow, volatility
+      drift on synthetic futures: the in-sample attribution workflow, volatility
       normalisation and lag construction, data coverage, point-in-time use and estimation risk.
 ---
 
@@ -25,8 +25,8 @@ that never uses observations beyond the decision date.
 
 ## What is being compared
 
-The authoritative root example loads four histories with
-`trendfollowing.universe.load_data`, estimates sample moments, passes them to
+The authoritative root example generates four synthetic histories with
+`trendfollowing.universe.generate_synthetic_data`, estimates sample moments, passes them to
 `tf.compute_annualised_sharpe`, and compares the result with a zero-cost reference run from
 `trendfollowing.systems.european.run_european_tf_system`. It evaluates realized strategy returns
 with `tf.compute_realized_sharpe`.
@@ -94,15 +94,14 @@ python examples/predict_sharpe_from_acf.py
 ```
 
 [`examples/predict_sharpe_from_acf.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/predict_sharpe_from_acf.py)
-uses only futures data bundled in the wheel, requires no network, writes no files, and takes about
-19 seconds on the reference Python 3.12 environment. Its fixed rounded output is:
+generates four synthetic contracts offline. Here is the rounded output.
 
 | Instrument | Predicted | Realized |
 |---|---:|---:|
-| ES1 Index | 0.227 | 0.206 |
-| TY1 Comdty | 0.942 | 0.649 |
-| GC1 Comdty | 0.283 | 0.234 |
-| C 1 Comdty | 0.625 | 0.620 |
+| SIM_EQ | 0.183 | 0.181 |
+| SIM_BD | 0.371 | 0.428 |
+| SIM_MT | 0.916 | 0.909 |
+| SIM_AG | 0.556 | 0.617 |
 
 Read proximity as an in-sample attribution check: the sample autocorrelation and drift contain
 information consistent with the realized gross strategy return. Read a gap as model residual,
@@ -125,18 +124,9 @@ reuses those full-sample estimates at earlier dates has look-ahead bias.
 
 ## Data coverage
 
-The bundled dataset is daily and has ragged instrument starts. For the four fixed histories in
-the current artifact, the example retains:
-
-| Instrument | First price | Last price | Price observations | Post-warmup `z` observations |
-|---|---|---|---:|---:|
-| ES1 Index | 1962-01-02 | 2026-07-10 | 16,834 | 16,584 |
-| TY1 Comdty | 1962-01-05 | 2026-07-10 | 16,831 | 16,581 |
-| GC1 Comdty | 1975-01-06 | 2026-07-10 | 13,440 | 13,190 |
-| C 1 Comdty | 1959-07-03 | 2026-07-10 | 17,486 | 17,236 |
-
-The selected bundled series have no internal missing price rows between their first and last
-valid observations. Other instruments or user-supplied data need not share that property.
+All four simulated histories cover weekdays from 31 December 2004 to 31 December 2014.
+For empirical work, supply licensed series with `trendfollowing.universe.load_data`
+and `TF_RESOURCE_PATH`. The paper’s series have different start dates.
 
 ## Missing observations
 
@@ -151,7 +141,7 @@ can be computed from fewer pairs but can be too noisy to support a stable attrib
 
 ## The paper comparison
 
-The published attribution is a replication result tied to the committed paper data, formulas,
+The published attribution is a replication result tied to the original study inputs, formulas,
 and conventions; it is not a promise of future performance. The full replication module
 `papers/tf_systems/replication/autocorr_attribution.py` uses a biased, positive-semidefinite sample
 ACF with one demeaning and divisor `T`, applies `ddof=0` to reproduce the committed exhibits, and

@@ -2,12 +2,9 @@
 predict the realized Sharpe ratio of the European TF system from the sample
 autocorrelation function and drift of volatility-normalized returns
 
-a per-instrument miniature of the attribution exercise of the paper: the
-closed form applied to the sample moments reproduces the realized backtest
-Sharpe ratio in-sample
+The offline example uses four synthetic contracts.
 
-uses only the dataset packaged in trendfollowing/resources
-reference: Sepp, A. and Lucic, V., The Science and Practice of Trend-Following Systems,
+Reference: Sepp, A. and Lucic, V., The Science and Practice of Trend-Following Systems,
 https://ssrn.com/abstract=3167787
 """
 
@@ -19,7 +16,7 @@ from typing import List
 
 # qis / project
 import qis as qis
-from trendfollowing.universe import load_data
+from trendfollowing.universe import generate_synthetic_data
 from trendfollowing.systems.european import run_european_tf_system
 from trendfollowing.analytics.sharpe import compute_annualised_sharpe, compute_realized_sharpe
 
@@ -34,7 +31,7 @@ def predict_and_realize(
     span: int = 63,  # signal span, days
 ) -> pd.DataFrame:
     """closed-form prediction from sample moments against the realized gross backtest"""
-    prices, volume_costs, benchmark_prices, descriptive_df, group_order = load_data()
+    prices, _, _, _, _ = generate_synthetic_data()
     prices = prices[tickers].dropna(how='all')
     rows = {}
     for ticker in tickers:
@@ -73,8 +70,9 @@ class Locals(Enum):
 def run_local(local: Locals) -> None:
     if local == Locals.PREDICT_CORE_CONTRACTS:
         table = predict_and_realize(
-            tickers=['ES1 Index', 'TY1 Comdty', 'GC1 Comdty', 'C 1 Comdty'], span=63
+            tickers=['SIM_EQ', 'SIM_BD', 'SIM_MT', 'SIM_AG'], span=63
         )
+        print("Synthetic contracts")
         print(table.round(3))
 
 

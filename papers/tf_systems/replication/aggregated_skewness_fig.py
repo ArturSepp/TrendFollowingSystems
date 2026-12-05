@@ -7,7 +7,7 @@ phi=0.05, arfima with d=0.02) at the span of 100 days, with the standardised sam
 skewness, which is accurate at 100,000 paths at all horizons shown
 panel (C): empirical skewness of the gross single-filter european system at the span of
 100 days on the 84 futures contracts: cross-sectional median and interquartile range of
-the standardised sample skewness of overlapping T-day sums (requires the packaged data)
+the standardised sample skewness of overlapping T-day sums (requires licensed data)
 """
 
 # packages

@@ -15,18 +15,13 @@ from papers.tf_systems.replication.paths import get_figure_path
 
 
 def get_ohlc_data(ticker: str = 'ES1 Index', time_period: qis.TimePeriod = None) -> pd.DataFrame:
-    """
-    load daily ohlc fields for the ticker from the packaged resources, with a terminal fetch as fallback
-    the resource file is tf_system_data_ohlc_{prefix}.csv with columns px_open, px_high, px_low, px_last
-    """
-    from trendfollowing.universe import LOCAL_PATH
+    """Read licensed daily OHLC fields for this ticker from TF_RESOURCE_PATH."""
+    from trendfollowing.local_path import get_universe_data_path
+    local_path = get_universe_data_path()
     file_name = f"tf_system_data_ohlc_{ticker.split()[0].lower()}"
-    file_path = os.path.join(LOCAL_PATH, f"{file_name}.csv")
-    if os.path.isfile(file_path):
-        df = qis.load_df_from_csv(file_name=file_name, local_path=LOCAL_PATH, dayfirst=False)
-    else:
-        from bbg_fetch import fetch_fields_timeseries_per_ticker  # runtime dependency: requires terminal access
-        df = fetch_fields_timeseries_per_ticker(ticker=ticker, fields=['PX_OPEN', 'PX_HIGH', 'PX_LOW', 'PX_LAST'])
+    if not os.path.isfile(os.path.join(local_path, f"{file_name}.csv")):
+        raise FileNotFoundError(f"Missing licensed OHLC file in TF_RESOURCE_PATH: {file_name}.csv")
+    df = qis.load_df_from_csv(file_name=file_name, local_path=local_path, dayfirst=False)
     if time_period is not None:
         df = time_period.locate(df)
     return df
@@ -160,11 +155,7 @@ class Locals(Enum):
 
 
 def run_local(local: Locals):
-    """Run local tests for development and debugging purposes.
-
-    These are integration tests that download real data and generate reports.
-    Use for quick verification during development.
-    """
+    """Generate ATR comparisons from licensed OHLC files in TF_RESOURCE_PATH."""
 
     pd.set_option('display.max_rows', 500)
     pd.set_option('display.max_columns', 500)

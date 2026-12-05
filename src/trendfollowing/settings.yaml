@@ -1,5 +1,5 @@
-# Writable paths only. The immutable futures dataset is package data and is not
-# configured here. Environment overrides remain TF_PAPERS_PATH and TF_OUTPUT_PATH.
+# Writable paths only. Set TF_RESOURCE_PATH separately for licensed historical CSVs.
+# Environment overrides remain TF_PAPERS_PATH and TF_OUTPUT_PATH.
 # In a checkout these paths resolve from the repository root; after installation
 # they resolve under ~/.trendfollowing. Do not edit files inside site-packages.
 

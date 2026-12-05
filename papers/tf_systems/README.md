@@ -48,8 +48,10 @@ tf_systems/
     *.py                    existing research and verification entry points
 ```
 
-Local sections may be absent in a fresh clone. Common futures inputs remain in
-`src/trendfollowing/resources/futures/`; they are not duplicated here. The nine
+Local sections may be absent in a fresh clone. Empirical runs require licensed
+inputs via `TF_RESOURCE_PATH`. See the [CSV schema](../../docs/futures_universe_and_costs.md).
+References in the manuscript to packaged data describe the original study snapshot.
+TFS 2.0.0 examples use generated data. The nine
 existing caches were moved without changing bytes from the former repository
 `resources/papers/tf_systems/results/` directory. Legacy local caches in
 `resources/` are retained but ignored. New runs use external runtime directories.
@@ -112,12 +114,12 @@ The `PaperFigure` enum maps the manuscript exhibits to the generators:
 | Figure 7.1 grid backtests | `european_grid`, `american_grid_spans`, `tsmom_grid` | `backtest_figs.py` |
 | Figure 7.2 SG Trend comparison | `tf_sg_backtest_paper` | `backtest_figs.py` |
 | Figures 7.3-7.4 attribution | `tf_prediction_scatter`, `tf_prediction_medians` | `cross_system_attribution_figs.py` (frozen grid cache in `data/reference/`) |
-| Figure 7.4 aggregated skewness | `aggregated_skewness` | `aggregated_skewness_fig.py` (closed form + MC + empirical panel, requires the packaged data) |
+| Figure 7.4 aggregated skewness | `aggregated_skewness` | `aggregated_skewness_fig.py` (closed form + MC + empirical panel, requires licensed inputs) |
 
 The existing simulation designs and seeds are unchanged. Frozen reference
 inputs cover the process figures and cross-system attribution, not every table.
 Table 6.1 requires separately generated Monte Carlo parts. Empirical stages use
-the packaged dataset; the ATR comparison may require terminal access.
+licensed historical inputs. The ATR comparison also requires three local OHLC files.
 New results and figure candidates remain external. See the
 [cache provenance](replication/data/reference/README.md) for preservation scope.
 

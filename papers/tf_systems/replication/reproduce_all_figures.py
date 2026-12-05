@@ -1,6 +1,6 @@
 """
 single entry point to reproduce all figures of The Science and Practice of Trend-Following Systems
-simulation figures require no data, and data figures run from the dataset shipped in trendfollowing/resources
+simulation figures require no data, and data figures run from licensed inputs in TF_RESOURCE_PATH
 figures use an external TF_FIGURE_PATH or the configured local runtime, with paper exhibit names
 """
 
@@ -129,7 +129,7 @@ def reproduce_figure(figure: PaperFigure) -> None:
 
 
 def reproduce_all_figures(figures: Optional[List[PaperFigure]] = None,
-                          include_data_dependent: bool = True,  # data figures run from the packaged dataset; atr needs terminal access
+                          include_data_dependent: bool = True,  # empirical figures need TF_RESOURCE_PATH
                           local_path: Optional[str] = None,  # figure output folder, defaults to TF_FIGURE_PATH or the qis output path
                           ) -> Tuple[List[PaperFigure], List[Tuple[PaperFigure, str]]]:
     """

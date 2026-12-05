@@ -1,9 +1,6 @@
-"""
-backtest the European long-short TF system LS(250,20) on the packaged futures
-universe and report the portfolio performance
+"""Backtest European LS(250,20) on four synthetic contracts, net of trading costs.
 
-uses only the dataset packaged in trendfollowing/resources
-reference: Sepp, A. and Lucic, V., The Science and Practice of Trend-Following Systems,
+Reference: Sepp, A. and Lucic, V., The Science and Practice of Trend-Following Systems,
 https://ssrn.com/abstract=3167787
 """
 
@@ -14,8 +11,7 @@ import matplotlib.pyplot as plt
 from enum import Enum
 
 # qis / project
-import qis as qis
-from trendfollowing.universe import load_data
+from trendfollowing.universe import generate_synthetic_data
 from trendfollowing.systems.european import run_european_tf_system
 from trendfollowing.analytics.sharpe import compute_realized_sharpe
 
@@ -43,7 +39,7 @@ class Locals(Enum):
 
 def run_local(local: Locals) -> None:
     if local == Locals.PORTFOLIO_BACKTEST:
-        prices, volume_costs, benchmark_prices, descriptive_df, group_order = load_data()
+        prices, volume_costs, _, _, _ = generate_synthetic_data()
         outputs = run_european_tf_system(
             prices=prices,
             long_span=250,
@@ -54,12 +50,12 @@ def run_local(local: Locals) -> None:
             volume_costs=volume_costs,
             warmup_period=250,
         )
-        nav = outputs.portfolio_pnl_net.rename('European LS(250,20)').dropna()
+        nav = outputs.portfolio_pnl_net.rename('Synthetic European LS(250,20)').dropna()
         nav = nav[nav.ne(nav.iloc[0]).cummax()]  # start at the first active day after the warmup
         print(summarize_nav(nav=nav).round(3))
         with plt.style.context('bmh'):
             fig, ax = plt.subplots(1, 1, figsize=(10, 5), tight_layout=True)
-            nav.plot(ax=ax, logy=True, title='European LS(250,20), net of volume-based costs')
+            nav.plot(ax=ax, logy=True, title='Synthetic European LS(250,20), net of costs')
             fig.savefig('example_european_backtest.png', dpi=150)
 
 

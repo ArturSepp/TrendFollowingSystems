@@ -150,14 +150,6 @@ jobs:
 
         wheel_names = zipfile.ZipFile(wheels[0]).namelist()
         sdist_names = tarfile.open(sdists[0]).getnames()
-        assert sum(
-            name.endswith(".csv") and "/resources/futures/" in name
-            for name in wheel_names
-        ) == 8
-        assert sum(
-            name.endswith(".csv") and "/resources/futures/" in name
-            for name in sdist_names
-        ) == 8
         forbidden = {"run_local", "examples", "docs", "__pycache__"}
         assert not any(forbidden.intersection(name.split("/")) for name in wheel_names)
         assert not any("run_local" in name.split("/") for name in sdist_names)
@@ -178,7 +170,7 @@ jobs:
       run: |
         source "$RUNNER_TEMP/wheelcheck-venv/bin/activate"
         python -c "from importlib.metadata import version; from pathlib import Path; import trendfollowing as tf; package_path = Path(tf.__file__).resolve(); checkout = Path(r'${{ github.workspace }}').resolve(); assert not package_path.is_relative_to(checkout), package_path; assert tf.__version__ == version('trendfollowing'); assert abs(tf.sharpe_ar1(phi=0.05, long_span=21) - 0.336) < 0.001"
-        python -c "from trendfollowing.universe import load_data; prices, costs, benchmarks, description, groups = load_data(); assert prices.shape == (17487, 84); assert costs.shape == prices.shape; assert list(benchmarks.columns) == ['60/40 Equity/Bond', 'SG Trend']; assert description.index.equals(prices.columns); assert groups[0] == 'Equities'"
+        python -c "from trendfollowing.universe import generate_synthetic_data; prices, costs, benchmarks, description, groups = generate_synthetic_data(); assert costs.shape == prices.shape; assert list(benchmarks.columns) == ['Synthetic 60/40']; assert description.index.equals(prices.columns)"
 
   stack-policy:
     name: stack import boundaries

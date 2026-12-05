@@ -11,7 +11,7 @@ futures evidence in Python for quantitative researchers and practitioners**
 It is a research and replication library, not a broker integration or general-purpose execution
 engine; portfolio analytics and reporting are delegated to `qis`.
 
-**Install:** `pip install trendfollowing` · **Import:** `trendfollowing` · **Status:** Beta
+**Install from this checkout** `python -m pip install .` · **Import:** `trendfollowing` · **Status:** Beta
 
 [![PyPI](https://img.shields.io/pypi/v/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
 [![Python](https://img.shields.io/pypi/pyversions/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
@@ -59,14 +59,14 @@ The package is useful when three things matter:
   attribute realised performance to trend, mean reversion, and drift.
 - You want **three reference system implementations** — continuous EWMA-filter
   weights, binary crossover positions with ATR stops, and sign-based time
-  series momentum — that run out of the box on the packaged dataset, net of
+  series momentum — that run on synthetic or user-supplied data, net of
   volume-based costs, with portfolio volatility targeting.
 
 ### When to use it — and when not
 
 Use `trendfollowing` to choose a filter span, a contract or a cost budget from the closed forms,
 to attribute a realised trend-following Sharpe ratio to autocorrelation and drift, and to run or
-replicate the European, American and TSMOM systems on the packaged 84-contract futures universe.
+replicate the European, American and TSMOM systems with licensed inputs for the paper’s 84-contract futures universe.
 
 It is a research and replication library, not a broker integration or general-purpose execution
 engine; portfolio analytics and reporting are delegated to `qis`, option-chain workflows belong to
@@ -74,16 +74,18 @@ engine; portfolio analytics and reporting are delegated to `qis`, option-chain w
 
 ## Installation
 
+Once 2.0.0 is published, use `python -m pip install trendfollowing==2.0.0`.
+To install the candidate now, run this in the source checkout.
+
 ```bash
-pip install trendfollowing
+python -m pip install .
 ```
 
-Version 1.4.0 requires Python >= 3.11, `qis` >= 5.0.9 and patched `Pillow` >= 13.0.0.
+Version 2.0.0 requires Python >= 3.11, `qis` >= 5.0.9 and patched `Pillow` >= 13.0.0.
 Earlier releases retain the requirements in their package metadata.
 The analytical layer and the Monte Carlo verification run without any data.
-Wheels and source checkouts include the
-empirical dataset (84 futures contracts, benchmarks, volume-based costs;
-1959–2026). For an editable checkout with the test and lint tools, see [Testing](#testing).
+From 2.0.0, the wheel and source distribution exclude historical futures and benchmark data.
+The examples generate synthetic inputs offline. For an editable checkout with the test and lint tools, see [Testing](#testing).
 
 ## Table of contents
 
@@ -136,8 +138,6 @@ src/
         processes/                          simulation of return-generating processes
             run_local/                      process development runners; not distributed
         run_local/                          package development runners; not distributed
-        resources/futures/                  84 futures series (1959-2026), benchmarks,
-                                           volume-based costs, and metadata
         universe.py                         futures universe data layer
         backtests.py                        portfolio-level backtests of the three systems (qis)
 resources/
@@ -165,14 +165,12 @@ indistinguishable Sharpe ratios by the Ledoit–Wolf test: 0.47, 0.50, and 0.55 
 the SG Trend Index, on monthly returns net of costs and 2/20 fees. The European closed form
 therefore ranks the performance of all three designs.
 
-**Data.** The dataset installed under `trendfollowing/resources/futures` contains the daily
-prices and USD returns of the 84 futures contracts used in the paper (July 1959 to July 2026),
-the benchmark series, the volume-based cost schedule, and the instrument metadata. The universe
-covers the most liquid contracts across global equity, bond, short-rate, currency, and commodity
-markets. The continuous series are constructed so that their relative returns carry no
-roll-related jumps and equal the excess returns of the held contract.
-`trendfollowing.universe.load_data()` resolves these files through package resources; set
-`TF_RESOURCE_PATH` to override them with an external folder.
+**Data.** For offline learning, call `trendfollowing.universe.generate_synthetic_data()`.
+For empirical work, set `TF_RESOURCE_PATH` to your licensed CSV folder before calling
+`trendfollowing.universe.load_data()`. An unset path or missing input raises
+`FileNotFoundError`. The [data guide](docs/futures_universe_and_costs.md) lists the
+required files and the additional OHLC inputs for the ATR exhibit. Exact replication
+depends on the paper’s 84-contract panel and benchmark histories.
 
 **Sharpe convention.** All Sharpe ratios of the theory, the attribution, and the report exhibits
 are annualised arithmetic means over annualised volatility of periodic simple excess returns,
@@ -200,7 +198,7 @@ to the total Sharpe exactly. See `qis/docs/sharpe_conventions.md` for the decisi
 | Closed-form analytics (`trendfollowing.analytics`) | Expected P&L and turnover per process, gross and net Sharpe ratios across spans, kurtosis loadings, signal moments, population ACFs, aggregated skewness |
 | Systems (`trendfollowing.systems`) | `run_european_tf_system` and the American and TSMOM counterparts with volatility normalisation, portfolio volatility targeting and volume-based costs |
 | Processes (`trendfollowing.processes`) | Simulation of white-noise, AR(1), ARFIMA and GARCH return-generating processes for Monte Carlo verification of the closed forms |
-| Universe and backtests | `load_data()` for the packaged 84-contract universe, benchmarks and costs; `backtests.py` for portfolio-level backtests of the three systems through `qis` |
+| Universe and backtests | `load_data()` for external prices, benchmarks and costs; `backtests.py` for portfolio-level backtests of the three systems through `qis` |
 | Replication | `papers/tf_systems/replication/` generators, verification scripts and nine frozen reference caches for every figure and table of the paper |
 
 ## Five-minute quickstart
@@ -219,13 +217,13 @@ data access, writes no files, and points to `PHI`, `D`, and `LONG_SPAN` as the f
 to change. The [documentation quickstart](https://trendfollowingsystems.readthedocs.io/en/latest/quickstart.html)
 includes the same file mechanically.
 
-A portfolio backtest of the paper's LS(250,20) filter on the packaged universe:
+A portfolio backtest of the paper's LS(250,20) filter on four synthetic contracts.
 
 ```python
-from trendfollowing.universe import load_data
+from trendfollowing.universe import generate_synthetic_data
 from trendfollowing.systems.european import run_european_tf_system
 
-prices, volume_costs, benchmark_prices, descriptive_df, group_order = load_data()
+prices, volume_costs, benchmark_prices, descriptive_df, group_order = generate_synthetic_data()
 outputs = run_european_tf_system(prices=prices,
                                  long_span=250,
                                  short_span=20,
@@ -237,9 +235,8 @@ outputs = run_european_tf_system(prices=prices,
 nav = outputs.portfolio_pnl_net                                # compounded nav, net of costs
 ```
 
-Net of volume-based costs and gross of fees, this configuration delivers a
-Sharpe ratio of 1.10 at a 15.2% realised volatility over 1960–2026
-([`examples/backtest_european_system.py`](examples/backtest_european_system.py)).
+The [offline example](examples/backtest_european_system.py) reports the simulated
+portfolio’s performance after costs and before fees.
 
 ## Examples
 
@@ -272,9 +269,8 @@ grid. The pooled correlation is 0.99 and the regression slope 0.96 for the Europ
 and 0.73 for TSMOM, and 0.92 and 0.61 for the American system at spans above one month. At
 realistic futures costs of 40–60bp per unit of volatility-normalised turnover, a short-memory
 AR-1 alpha at $\phi = 0.05$ sits below its 37–41bp break-even at every span, while long-memory
-alpha survives at the one-to-three-month cost-optimal spans. The per-contract exercise takes
-three lines ([`examples/predict_sharpe_from_acf.py`](examples/predict_sharpe_from_acf.py)): ES1
-predicts 0.227 against a realised 0.206, and Corn predicts 0.625 against 0.620.
+alpha survives at the one-to-three-month cost-optimal spans. The [offline example](examples/predict_sharpe_from_acf.py)
+illustrates the calculation on four synthetic contracts.
 
 ![Predicted versus realised Sharpe ratios across 84 futures contracts](papers/tf_systems/paper/figures/tf_prediction_scatter.png)
 
@@ -295,7 +291,7 @@ Self-contained usage cases in [`examples/`](examples/), each runnable directly:
   (the cost decides the sign at every span) and the ARFIMA interior optimum.
   Runs without data.
 - [`backtest_european_system.py`](examples/backtest_european_system.py) — the
-  LS(250,20) portfolio backtest on the packaged 84-contract universe with
+  LS(250,20) portfolio backtest on four synthetic contracts with
   volume-based costs and portfolio volatility targeting.
 - [`predict_sharpe_from_acf.py`](examples/predict_sharpe_from_acf.py) — the
   attribution exercise in miniature: predict the per-contract Sharpe ratio
@@ -373,7 +369,7 @@ them, so a replication should also cite the version it ran:
   author  = {Sepp, Artur and Lucic, Vladimir},
   title   = {trendfollowing},
   year    = {2026},
-  version = {1.4.0},
+  version = {2.0.0},
   url     = {https://github.com/ArturSepp/TrendFollowingSystems}
 }
 ```
@@ -415,8 +411,7 @@ closed-form trend analytics and paper replication remain this package's distinct
 ## License
 
 MIT from version 1.3.1.post1 — see [`LICENSE`](LICENSE). Earlier published releases
-retain their original GPL-3.0-or-later terms. The transition changes licensing and
-attribution only; numerical implementations, public APIs and bundled data are unchanged.
+retain their original GPL-3.0-or-later terms.
 
 Retained ARFIMA and QIS attributions and full upstream terms are in [`NOTICE`](NOTICE).
 The software licence does not grant rights to third-party market data, vendor services or

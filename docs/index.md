@@ -22,7 +22,7 @@ closed-form trend-following analytics, reference system implementations and repr
 evidence for quantitative researchers and practitioners. It computes the expected return, the gross
 and net Sharpe ratio, the turnover and the skewness of trend-following systems from the
 autocorrelation and drift of the returns they trade, and runs the European, American and
-time-series-momentum systems on a packaged panel of 84 futures. It is the replication package of
+time-series-momentum systems on synthetic or licensed futures data. It is the replication package of
 *The Science and Practice of Trend-Following Systems* (Sepp and Lucic, 2026). It is a research and
 replication library, not a broker integration or general-purpose execution engine; portfolio
 analytics and reporting are delegated to [qis](https://github.com/ArturSepp/QuantInvestStrats).
@@ -31,14 +31,14 @@ analytics and reporting are delegated to [qis](https://github.com/ArturSepp/Quan
 ## Start here
 
 1. [Install trendfollowing](installation.md). The core installation command is
-   `python -m pip install trendfollowing`.
+   `python -m pip install .` from a source checkout.
 2. Run the offline [quickstart](quickstart.md): two closed-form Sharpe ratios in a few lines, with
    their conventions stated.
 3. Keep [Notation and conventions](notation_and_conventions.md) at hand: the reserved symbols,
    the 260-day annualisation, the arithmetic Sharpe convention, timing and the two cost units are
    defined there once for every chapter.
 4. Run the [example workflows](workflows.md): span selection, Sharpe prediction from an
-   autocorrelation function, and a backtest of the European system on the packaged futures.
+   autocorrelation function, and a backtest of the European system on synthetic futures.
 
 <a id="choose-your-task"></a>
 
@@ -134,7 +134,7 @@ Task-oriented pages that run the methods end to end:
 - [Closed-form analytics and span selection](closed_form_analytics.md): process inputs, units,
   outputs and the span-selection example.
 - [Predict Sharpe from autocorrelation and drift](predict_sharpe_from_acf.md): the in-sample
-  attribution workflow on packaged futures and its point-in-time boundary.
+  attribution workflow on synthetic futures and its point-in-time boundary.
 - [Compare and backtest the three systems](system_comparison_and_backtest.md): choosing a design,
   the common contract, costs, warmups, timing and the paper's backtests.
 - [Choosing a trend-following or backtesting tool](choosing_a_backtesting_tool.md): a dated,

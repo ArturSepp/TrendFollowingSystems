@@ -11,7 +11,7 @@ The nine tracked tf_systems reference caches now live in
 `papers/tf_systems/replication/data/reference/`. Both paper workspaces and this
 root resources directory are excluded from Python distributions.
 
-The immutable public futures dataset remains in
-`src/trendfollowing/resources/futures/` and is installed with `trendfollowing`.
-Use `trendfollowing.universe.load_data()` or the explicit `TF_RESOURCE_PATH`
-override. The package's existing external-path API is unchanged for other users.
+Historical market data are external from 2.0.0. Set `TF_RESOURCE_PATH` to a folder
+of licensed CSVs for `trendfollowing.universe.load_data()`. The
+[data guide](../docs/futures_universe_and_costs.md) describes the schema.
+The public examples use `trendfollowing.universe.generate_synthetic_data()`.

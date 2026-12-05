@@ -14,7 +14,7 @@ from trendfollowing.systems.american import run_american_system
 from trendfollowing.systems.backtest_utils import BacktestOutputs
 from trendfollowing.systems.european import run_european_tf_system
 from trendfollowing.systems.tsmom import run_tsmom_system
-from trendfollowing.universe import load_data
+from trendfollowing.universe import generate_synthetic_data, load_data
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +38,7 @@ PUBLIC_ANALYTICS_SYMBOLS = (
 PREDICTION_GUIDE_SYMBOLS = (
     ("tf.compute_annualised_sharpe", tf.compute_annualised_sharpe),
     ("tf.compute_realized_sharpe", tf.compute_realized_sharpe),
-    ("trendfollowing.universe.load_data", load_data),
+    ("trendfollowing.universe.generate_synthetic_data", generate_synthetic_data),
     ("trendfollowing.systems.european.run_european_tf_system", run_european_tf_system),
 )
 SYSTEM_GUIDE_SYMBOLS = (
@@ -64,16 +64,17 @@ CLAIMED_EXAMPLES = (
     (
         "predict_sharpe_from_acf.py",
         (
-            "ES1 Index       0.227     0.206",
-            "TY1 Comdty      0.942     0.649",
-            "GC1 Comdty      0.283     0.234",
-            "C 1 Comdty      0.625     0.620",
+            "Synthetic contracts",
+            "SIM_EQ      0.183     0.181",
+            "SIM_BD      0.371     0.428",
+            "SIM_MT      0.916     0.909",
+            "SIM_AG      0.556     0.617",
         ),
         set(),
     ),
     (
         "backtest_european_system.py",
-        ("sharpe       1.095",),
+        ("Synthetic European", "sharpe       0.029"),
         {"example_european_backtest.png"},
     ),
 )
@@ -82,6 +83,7 @@ CLAIMED_EXAMPLES = (
 def _run_example(script: Path, working_directory: Path, timeout: float) -> tuple[str, float]:
     environment = os.environ.copy()
     environment["MPLBACKEND"] = "Agg"
+    environment["TF_RESOURCE_PATH"] = str(working_directory / "no-market-data")
     started = time.perf_counter()
     completed = subprocess.run(
         [sys.executable, str(script)],

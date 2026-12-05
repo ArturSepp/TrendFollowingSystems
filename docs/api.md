@@ -32,7 +32,7 @@ package.
 | `trendfollowing.analytics` | Closed-form filters, autocorrelation functions, expected returns, turnover, Sharpe ratios, skewness and the Sharpe difference test |
 | `trendfollowing.processes` | White-noise, AR(p), MA(q) and ARFIMA path simulation |
 | `trendfollowing.systems` | European, American and time-series-momentum reference systems and their accounting |
-| `trendfollowing.universe` | The immutable futures dataset installed with the wheel and its cost schedule |
+| `trendfollowing.universe` | External historical CSV loader, synthetic panel generator and transaction cost schedule |
 | `trendfollowing.backtests` | Portfolio-level grids and the joint backtest of the paper, reported through qis |
 | `trendfollowing.conventions` | Annualisation constants of the papers |
 | `trendfollowing.local_path` | Package resources and external writable folders |
