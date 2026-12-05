@@ -23,7 +23,7 @@ QUICKSTART_PYTHON = "3.11"
 QUICKSTART_PILLOW = "13.0.0"
 QUICKSTART_SCRIPT = (
     "https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/"
-    "64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05/examples/quickstart.py"
+    "e5b5318fae456cf11b12eff068fff72e9f76f0a9/examples/quickstart.py"
 )
 QUICKSTART_ROOTS = (DEFAULT_ROOT, DEFAULT_ROOT.replace("/latest/", "/stable/"))
 PAGE_PATHS = {

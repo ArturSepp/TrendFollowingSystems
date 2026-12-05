@@ -35,7 +35,7 @@ These PowerShell commands pin the package version and the script revision.
 python --version
 python -m pip install "trendfollowing==2.0.0"
 python -c "from importlib.metadata import version; import trendfollowing as p; print(version('trendfollowing')); print('Pillow', version('Pillow')); print(p.__file__)"
-Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/64aeb29dc261cb8cd129fee8c0e81bfbfcc5ed05/examples/quickstart.py' -OutFile quickstart.py
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/e5b5318fae456cf11b12eff068fff72e9f76f0a9/examples/quickstart.py' -OutFile quickstart.py
 python quickstart.py
 ```
 
