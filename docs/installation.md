@@ -18,10 +18,10 @@ The 2.0.0 examples run offline on synthetic inputs. Historical backtests require
 data licensed for your intended use. The analytical layer and Monte Carlo
 verification run without market data.
 
-## Install from this checkout
+## Install from PyPI or source
 
-Run this in the repository root. After publication, the equivalent package command
-is `python -m pip install trendfollowing==2.0.0`.
+Install from PyPI with `python -m pip install trendfollowing==2.0.0`.
+To install from source, run the following command in the repository root.
 
 ```console
 python -m pip install .
