@@ -17,6 +17,6 @@ The [paper contract](AGENTS.md) defines `paper/`, `drafts/`, `presentations/`,
 placeholders. Drafts, private records and agent notes are always ignored.
 Static inputs and approved manuscript assets use exact per-file exceptions.
 
-Frozen paper caches belong in `replication/data/reference/`. The common futures
-dataset stays in the installed package; new research output stays outside the
+Frozen paper caches belong in `replication/data/reference/`. Licensed historical
+inputs are supplied via `TF_RESOURCE_PATH`. New research output stays outside the
 checkout. Paper workspaces are excluded from both Python distributions.

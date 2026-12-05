@@ -108,6 +108,18 @@ class PaperPolicyTests(unittest.TestCase):
         git(self.root, "add", "-f", name)
         self.assertTrue(any(name in e for e in check_repository(self.root)))
 
+    def test_external_market_data_cannot_be_published(self) -> None:
+        """Reject a force-added panel and CSVs reintroduced by the build backend."""
+        name = "src/trendfollowing/resources/futures/prices.csv"
+        self.write(name, "synthetic fixture")
+        git(self.root, "add", "-f", name)
+        self.assertTrue(any(name in error for error in check_repository(self.root)))
+        with zipfile.ZipFile(self.root / "test.whl", "w") as archive:
+            archive.writestr("trendfollowing/resources/futures/prices.csv", "")
+        with tarfile.open(self.root / "test.tar.gz", "w:gz") as archive:
+            archive.addfile(tarfile.TarInfo("test/tf_system_data_benchmark_prices.csv"))
+        self.assertEqual(len(check_artifacts(self.root)), 2)
+
     def test_source_and_wheel_workspaces_fail(self) -> None:
         """Distribution checks inspect archive members, including source archives."""
         directory = self.root / "dist"

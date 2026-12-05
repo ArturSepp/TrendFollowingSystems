@@ -1,6 +1,6 @@
 """Resolve immutable package resources and external writable folders.
 
-The futures dataset is read from package data unless ``TF_RESOURCE_PATH`` is set.
+Historical futures and benchmark files are read only from ``TF_RESOURCE_PATH``.
 Paper caches and generated output remain outside the installed package. In a source
 checkout their relative settings resolve against the repository root; in an installed
 environment they resolve under ``~/.trendfollowing``.
@@ -55,12 +55,14 @@ def get_resource_path() -> str:
 
 
 def get_universe_data_path() -> str:
-    """Bundled futures data, or the explicit ``TF_RESOURCE_PATH`` override."""
-    if os.environ.get('TF_RESOURCE_PATH'):
-        path = Path(os.environ['TF_RESOURCE_PATH'])
-    else:
-        path = files('trendfollowing').joinpath('resources', 'futures')
-    return str(path) + os.sep
+    """Resolve the licensed data folder at call time, without a package fallback."""
+    folder = os.environ.get('TF_RESOURCE_PATH')
+    if not folder or not folder.strip():
+        raise FileNotFoundError(
+            'Set TF_RESOURCE_PATH to a folder containing licensed tf_system_data_*.csv '
+            'files. For offline examples use trendfollowing.universe.generate_synthetic_data().'
+        )
+    return str(Path(folder).expanduser()) + os.sep
 
 
 def get_papers_data_path(paper: str = None, subfolder: str = None) -> str:

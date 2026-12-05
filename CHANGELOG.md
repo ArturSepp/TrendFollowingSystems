@@ -5,7 +5,18 @@ All notable changes to trendfollowing are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] — Unreleased
+
+### Breaking data change
+
+- The source tree, wheel and source distribution exclude the eight historical futures,
+  benchmark, OHLC, cost and metadata CSVs. Set `TF_RESOURCE_PATH` to an external folder
+  of licensed CSVs before calling `load_data()`. Missing files now raise
+  `FileNotFoundError`. The paper’s ATR comparison reads local OHLC files without an
+  automatic Terminal request. See the [data guide](docs/futures_universe_and_costs.md).
+- Use `trendfollowing.universe.generate_synthetic_data()` for offline examples.
+  Its four simulated contracts and synthetic 60/40 benchmark are teaching inputs.
+  Empirical replication requires the study’s licensed historical inputs.
 
 ### Changed
 
@@ -15,9 +26,9 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- Pass an explicit boolean date-order option to the packaged futures and OHLC CSV loaders,
+- Pass an explicit boolean date-order option to the external futures and OHLC CSV loaders,
   fixing pandas 3.1 compatibility when QIS defaults to `dayfirst=None`. Preserve every
-  packaged ISO date and keep the pandas 3.1 validation covered with older locked dependencies.
+  input ISO date and keep the pandas 3.1 validation covered with older locked dependencies.
 - Start portfolio EWMA covariance from zero in all three systems, including with older
   supported QIS versions whose portfolio-variance API has no seed argument. Use an explicit
   zero seed with newer QIS and a compatibility kernel with the same update and missing-data

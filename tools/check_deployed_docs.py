@@ -17,7 +17,8 @@ import xml.etree.ElementTree as ET
 
 DEFAULT_ROOT = "https://trendfollowingsystems.readthedocs.io/en/latest/"
 # Advance this contract only with a verified released quickstart and both deployed channels.
-QUICKSTART_VERSION = "1.4.0"
+QUICKSTART_VERSION = "2.0.0"
+STABLE_QUICKSTART_VERSION = "1.4.0"
 QUICKSTART_PYTHON = "3.11"
 QUICKSTART_PILLOW = "13.0.0"
 QUICKSTART_SCRIPT = (
@@ -203,15 +204,17 @@ def parse_html(html: str) -> HtmlDocument:
     )
 
 
-def validate_quickstart(document: HtmlDocument) -> list[str]:
+def validate_quickstart(
+    document: HtmlDocument, expected_version: str = QUICKSTART_VERSION,
+) -> list[str]:
     """Reject stale released setup claims and commands in the primary page content."""
     errors: list[str] = []
     setups = re.findall(
         r"trendfollowing\s+([\w.]+)\s+on\s+Python\s+(\d+\.\d+)\b", document.primary_prose
     )
-    if not setups or set(setups) != {(QUICKSTART_VERSION, QUICKSTART_PYTHON)}:
+    if not setups or set(setups) != {(expected_version, QUICKSTART_PYTHON)}:
         errors.append(
-            f"setup: expected TFS {QUICKSTART_VERSION} on Python {QUICKSTART_PYTHON}; "
+            f"setup: expected TFS {expected_version} on Python {QUICKSTART_PYTHON}; "
             f"found {setups!r}"
         )
     python_floors = re.findall(r"(?:requires|supports) Python (\d+\.\d+)", document.primary_prose)
@@ -226,8 +229,8 @@ def validate_quickstart(document: HtmlDocument) -> list[str]:
     installs = [line.strip() for line in code.splitlines()
                 if re.search(r"\bpip\s+install\b", line) and "trendfollowing" in line]
     pins = re.findall(r"\btrendfollowing(?:==([\w.+-]+))?", "\n".join(installs))
-    if not installs or set(pins) != {QUICKSTART_VERSION}:
-        errors.append(f"install: expected every TFS command to pin {QUICKSTART_VERSION}; "
+    if not installs or set(pins) != {expected_version}:
+        errors.append(f"install: expected every TFS command to pin {expected_version}; "
                       f"found {installs!r}")
     scripts = re.findall(
         r"https://raw\.githubusercontent\.com/ArturSepp/TrendFollowingSystems/"
@@ -256,7 +259,9 @@ def audit_quickstarts(
             errors.append(f"{url}: unexpected redirect to {result.final_url}")
         if _content_type(result) != "text/html":
             errors.append(f"{url}: expected text/html, got {_content_type(result)!r}")
-        errors.extend(f"{url}: {error}" for error in validate_quickstart(parse_html(result.text)))
+        expected = QUICKSTART_VERSION if root == DEFAULT_ROOT else STABLE_QUICKSTART_VERSION
+        errors.extend(f"{url}: {error}" for error in
+                      validate_quickstart(parse_html(result.text), expected))
     return errors, {"quickstart_pages": len(QUICKSTART_ROOTS)}
 
 
@@ -555,7 +560,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"PASS: {label}")
     if args.quickstarts:
-        print(f"- TFS {QUICKSTART_VERSION}; Python {QUICKSTART_PYTHON}; "
+        print(f"- TFS latest {QUICKSTART_VERSION}, stable {STABLE_QUICKSTART_VERSION}, "
+              f"Python {QUICKSTART_PYTHON}, "
               f"Pillow >= {QUICKSTART_PILLOW}")
         for root in QUICKSTART_ROOTS:
             print(f"- {urljoin(root, 'quickstart.html')}")

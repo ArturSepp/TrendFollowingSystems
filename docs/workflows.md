@@ -4,7 +4,7 @@ myst:
     description: >-
       The three maintained root examples of trendfollowing: closed-form Sharpe ratios across
       spans, Sharpe prediction from an autocorrelation function, and a European backtest on the
-      packaged futures, with run times, outputs and files.
+      synthetic futures, with run times, outputs and files.
 ---
 
 # Example workflows
@@ -29,24 +29,20 @@ case has its maximum net Sharpe of about `0.197` at the 42-day span.
 
 [`examples/predict_sharpe_from_acf.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/predict_sharpe_from_acf.py)
 shows how an estimated autocorrelation function enters the generic closed-form calculation. It
-uses the futures data installed in the wheel, requires no network, takes about 18 seconds, and
-writes no files. The fixed four-contract output starts with ES1 predicted/realized Sharpe of
-approximately `0.227`/`0.206`.
+generates four synthetic contracts offline and writes no files. For `SIM_EQ`,
+the predicted Sharpe is 0.18 and the realized Sharpe is 0.18.
 
 ## Backtest the European system
 
 [`examples/backtest_european_system.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
-runs the paper's European reference system using the futures data bundled with the package. It
-requires no network, takes about 24 seconds, prints the performance summary, and writes
-`example_european_backtest.png` to the current directory. The fixed LS(250,20) case reports
-Sharpe `1.095`, annualized volatility `0.152`, annualized return `0.166`, and maximum drawdown
-`-0.362`.
+runs European LS(250,20) with a portfolio volatility target on synthetic data.
+It prints the performance summary and saves `example_european_backtest.png`.
+For this simulation, the Sharpe ratio after costs is 0.03.
 
-The timings are observations from the 2026-08-16 Python 3.12 verification environment, not
-performance guarantees. Run an example from the repository root after a core install:
+Run the examples from a checkout of this version.
 
 ```console
-pip install trendfollowing
+python -m pip install .
 python examples/analytic_sharpe_vs_span.py
 ```
 

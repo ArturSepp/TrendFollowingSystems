@@ -36,8 +36,8 @@ instruction file, not a working record.
   and SHA-256 hashes. Keep new runs separate; do not overwrite reference values
   merely to agree with new dependencies or code. Missing run inputs must fail
   clearly rather than silently falling back to frozen values.
-- The shared immutable futures dataset stays in `src/trendfollowing/resources/`.
-  Do not copy it into each paper. Preserve the universe and input bytes.
+- Use `TF_RESOURCE_PATH` for licensed historical inputs outside the checkout.
+  Preserve the universe and input bytes.
 - Keep restricted inputs in ignored `replication/data/local/`. Public examples,
   licensed-data requirements and exact archived reproduction are different claims.
 - Preserve local material when untracking or moving files. Archive drafts with
@@ -81,7 +81,7 @@ Before committing, run `.github/scripts/check_paper_policy.py` without options
 to check the actual staged index and indexed ignore rules. Never force-add
 private material. CI repeats these checks. Verify wheels and source archives
 with `--artifacts <directory>`: paper workspaces and root agent records must be
-absent, while the deliberately installed futures dataset must remain included.
+absent, as must historical futures and benchmark files.
 For moves, update consumers, docs and CI together and verify input hashes.
 For numerical changes, preserve the root repository's analytical/Monte Carlo
 verification requirements; this folder policy does not relax them.

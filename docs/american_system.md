@@ -242,7 +242,7 @@ capital, held at a fixed quantity it would have lost 8.86%.
 
 The system lives in
 [american.py](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/src/trendfollowing/systems/american.py).
-The OHLC files of three contracts in the packaged data (`tf_system_data_ohlc_es1.csv`,
+The OHLC files of three contracts supplied via `TF_RESOURCE_PATH` (`tf_system_data_ohlc_es1.csv`,
 `_gc1.csv` and `_ty1.csv`) support the paper's comparison of the ATR with return volatility; the
 runner itself needs closes only.
 API reference: {py:func}`trendfollowing.systems.american.run_american_system` and

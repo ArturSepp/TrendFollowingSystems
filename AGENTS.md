@@ -80,7 +80,7 @@ not authorise adding those dependencies to core or importing them at package roo
   This overrides the generated shared core's root-only record location for paper
   work; repository-wide records remain in root `agents/`.
 - Frozen paper inputs live in `replication/data/reference/`. Preserve their
-  bytes and the packaged futures data. Never copy the common dataset into papers.
+  bytes. Historical futures and benchmark files are external inputs via `TF_RESOURCE_PATH`.
 - Paper-specific tests live in `replication/tests/test_*.py`; existing top-level
   package tests and standalone verification scripts keep their established paths.
 - New output, caches and LaTeX builds belong outside the checkout and OneDrive.
@@ -98,7 +98,6 @@ src/trendfollowing/
   processes/   price process models (white noise, AR(1), ARFIMA); local runners beside owners
   systems/     European, American and TSMOM system implementations
   run_local/   source-adjacent development runners; excluded from distributions
-  resources/   immutable futures data installed with the package
   backtests.py, universe.py
 resources/     ignored legacy local caches and compatibility documentation; not installed
 papers/        replication code for the paper (importable: papers.*)
@@ -152,8 +151,8 @@ plus Windows and macOS 3.12, separate verification, and built-artifact jobs.
 
 - Do not change analytical formulas without the corresponding Monte Carlo verification
   passing. The tests exist precisely to catch algebra errors.
-- Do not modify the futures dataset in `src/trendfollowing/resources/futures/` or the
-  universe definitions: published backtests depend on them.
+- Keep licensed futures and benchmark inputs outside the repository and distributions.
+  Preserve the historical universe definitions. Use synthetic data for examples and tests.
 - Do not reimplement performance statistics or plotting — use `qis`.
 - Do not commit new backtest output or log files. Existing approved manuscript
   figures and frozen reference inputs are exact exceptions in the paper policy;

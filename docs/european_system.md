@@ -154,7 +154,7 @@ $\sum_ik_{i,t}\lvert w_{i,t}-w_{i,t-1}\rvert$.
 ### The paper's configuration
 
 The empirical section of Sepp and Lucic (2026, Section 7) runs LS(250,20) with a 33-day volatility
-span on the packaged 84-contract universe, with volume-based costs and no portfolio risk limits;
+span on the historical 84-contract universe, with volume-based costs and no portfolio risk limits;
 its realised costs are 1.7% a year, in line with a typical CTA. The maintained example
 [`examples/backtest_european_system.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
 adds a 63-day portfolio volatility target of 15% and reports a Sharpe ratio of 1.10 at a realised

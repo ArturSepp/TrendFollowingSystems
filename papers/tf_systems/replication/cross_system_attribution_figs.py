@@ -157,7 +157,7 @@ def plot_prediction_medians(tables: Dict[str, pd.DataFrame]) -> plt.Figure:
 
 
 class Locals(Enum):
-    COMPUTE_AND_PLOT = 1   # full computation from the packaged dataset (~15 minutes)
+    COMPUTE_AND_PLOT = 1   # full computation from licensed inputs (~15 minutes)
     PLOT_FROM_CACHE = 2    # plot from replication/data/reference/grid_cache.pkl
 
 

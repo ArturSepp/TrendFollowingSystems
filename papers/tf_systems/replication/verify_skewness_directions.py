@@ -109,7 +109,7 @@ def run_verification() -> None:
 
 def portfolio_skewness_decomposition() -> None:
     """manuscript claims for the sg-figure paragraph: ls(250,20) theory 1.7 at quarterly,
-    full-sample portfolio near theory, post-2000 sample well below (requires the packaged data)"""
+    full-sample portfolio near theory, post-2000 sample well below (requires licensed inputs)"""
     import pandas as pd
     import qis
     from trendfollowing.universe import load_data

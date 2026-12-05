@@ -23,6 +23,9 @@ PROBES = (
     "papers/tf_systems/replication/data/local/input.csv",
     "papers/tf_systems/replication/outputs/run.csv",
     "agents/ROADMAP.md",
+    "src/trendfollowing/resources/futures/prices.csv",
+    "resources/futures/prices.csv",
+    "examples/tf_system_data_benchmark_prices.csv",
 )
 
 
@@ -51,6 +54,12 @@ def protected(name: str) -> bool:
     """Identify private sections even if a nested ignore rule reopens them."""
     parts = PurePosixPath(name).parts
     lower = [part.casefold() for part in parts]
+    if lower[-1].startswith("tf_system_data_") and lower[-1].endswith(".csv"):
+        return True
+    if lower[:2] == ["resources", "futures"] or lower[:4] == [
+        "src", "trendfollowing", "resources", "futures"
+    ]:
+        return True
     if lower[0] == "agents":
         return True
     if lower[0] != "papers":
@@ -114,7 +123,7 @@ def check_repository(root: Path, worktree: bool = False) -> list[str]:
 
 
 def check_artifacts(directory: Path) -> list[str]:
-    """Reject paper or agent workspaces in both wheel and source archives."""
+    """Reject external datasets and research workspaces in both archives."""
     wheels = sorted(directory.glob("*.whl"))
     sources = sorted(directory.glob("*.tar.gz"))
     errors = []
@@ -128,6 +137,8 @@ def check_artifacts(directory: Path) -> list[str]:
             with tarfile.open(path) as archive:
                 names = archive.getnames()
         for name in names:
+            if name.lower().endswith(".csv") or "/resources/futures/" in name.lower():
+                errors.append(f"external data shipped in {path.name}: {name}")
             if {part.casefold() for part in PurePosixPath(name).parts} & {"papers", "agents"}:
                 errors.append(f"research workspace shipped in {path.name}: {name}")
     return errors
