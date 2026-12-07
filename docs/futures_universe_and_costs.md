@@ -2,18 +2,18 @@
 myst:
   html_meta:
     description: >-
-      The empirical futures universe of Sepp and Lucic (2026) covers 84 liquid contracts in seven asset
-      classes from July 1959 to July 2026, the continuous-series and USD conventions, the 60/40
-      and SG Trend benchmarks, the volume-based cost schedule by asset class and period, and the
-      external CSV schema for licensed data.
+      Explore 84 futures across seven asset classes and their one-way trading costs. Historical
+      replication uses licensed inputs. The offline example uses synthetic data.
 ---
 
-# The futures universe and cost schedule
+# 84 futures contracts and transaction costs for trend-following backtests
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-10-01](https://github.com/ArturSepp/TrendFollowingSystems/commit/0bb930e9aba0b2c7d7a1dccbb26b05e3b77358c3)*
 
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
+
+<a id="the-futures-universe-and-cost-schedule"></a>
 
 The empirical evidence of the handbook uses daily
 prices of 84 liquid futures contracts across equity, bond, short-rate, currency and commodity
@@ -27,6 +27,23 @@ TFS 2.0.0 excludes the historical files. Empirical replication requires a licens
 copy of the study inputs in an external folder. Set `TF_RESOURCE_PATH` to that folder.
 For offline examples, `generate_synthetic_data()` creates four fictitious contracts and
 a synthetic 60/40 benchmark entirely in memory.
+
+### The universe
+
+| Asset class | Contracts | Earliest contract |
+|---|---:|---|
+| Equities | 21 | January 1962 |
+| Bonds | 16 | January 1962 |
+| STIR | 4 | June 1989 |
+| FX | 10 | September 1971 |
+| Energy | 7 | July 1986 |
+| Metals | 6 | January 1975 |
+| Agriculture | 20 | July 1959 |
+| Total | 84 | July 1959 |
+
+The table is Table 7.1 of Sepp and Lucic (2026). STIR stands for short-term interest rates. The
+panel has 17,487 business days from 2 July 1959 to 10 July 2026; each contract enters when its
+history starts, and every contract is observed on the last day.
 
 ## Inputs, notation, and assumptions
 
@@ -48,23 +65,6 @@ a synthetic 60/40 benchmark entirely in memory.
 | `names` | Short instrument name | Text |
 
 ## Methodology
-
-### The universe
-
-| Asset class | Contracts | Earliest contract |
-|---|---:|---|
-| Equities | 21 | January 1962 |
-| Bonds | 16 | January 1962 |
-| STIR | 4 | June 1989 |
-| FX | 10 | September 1971 |
-| Energy | 7 | July 1986 |
-| Metals | 6 | January 1975 |
-| Agriculture | 20 | July 1959 |
-| Total | 84 | July 1959 |
-
-The table is Table 7.1 of Sepp and Lucic (2026). STIR stands for short-term interest rates. The
-panel has 17,487 business days from 2 July 1959 to 10 July 2026; each contract enters when its
-history starts, and every contract is observed on the last day.
 
 ### Continuous series, excess returns and currency
 

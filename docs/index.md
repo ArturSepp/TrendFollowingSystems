@@ -2,31 +2,29 @@
 myst:
   html_meta:
     description: >-
-      Documentation for trendfollowing: the trendfollowing handbook of closed-form
-      trend-following analytics (filters, normalisation, processes, the P&L identity, the
-      closed-form Sharpe ratio, costs and skewness), the European, American and TSMOM reference
-      systems, the futures evidence, guides, runnable examples and API reference.
+      Run an offline Python backtest, calculate closed-form Sharpe ratios, and explore how three
+      trend-following strategies performed in a study of 84 futures contracts.
 ---
 
-# trendfollowing documentation
+# Trend-following in Python: backtests and closed-form Sharpe ratios
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-08-16](https://github.com/ArturSepp/TrendFollowingSystems/commit/1bceb64e2e10fa0014d10f4fbb69c84ece61f667)*
 
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
+<a id="trendfollowing-documentation"></a>
 <a id="trendfollowing"></a>
 
-[trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems) is a Python library of
-closed-form trend-following analytics, reference system implementations and reproducible futures
-evidence for quantitative researchers and practitioners. It computes the expected return, the gross
-and net Sharpe ratio, the turnover and the skewness of trend-following systems from the
-autocorrelation and drift of the returns they trade, and runs the European, American and
-time-series-momentum systems on synthetic or licensed futures data. It is the replication package of
-*The Science and Practice of Trend-Following Systems* (Sepp and Lucic, 2026). It is a research and
-replication library, not a broker integration or general-purpose execution engine; portfolio
-analytics and reporting are delegated to [qis](https://github.com/ArturSepp/QuantInvestStrats).
+The Python package implements
+the European, American and time-series momentum systems. Its closed-form analytics connect
+autocorrelation and drift to expected returns, Sharpe ratios, turnover and skewness.
 
+[Run the European backtest on four synthetic futures](system_comparison_and_backtest.md#run-the-offline-backtest)
+or read the [case study of 84 futures](https://trendfollowingsystems.readthedocs.io/en/stable/case_study_futures_evidence.html)
+from *The Science and Practice of Trend-Following Systems* (Sepp and Lucic, 2026).
+The backtest runs offline. Reproducing the paper’s historical results requires licensed futures
+data. Portfolio analytics and reporting use [qis](https://github.com/ArturSepp/QuantInvestStrats).
 
 ## Start here
 

@@ -56,7 +56,7 @@ autodoc_typehints = "signature"
 autodoc_member_order = "bysource"
 
 html_theme = "furo"
-html_title = "trendfollowing - closed-form trend-following analytics"
+html_title = "Trend-following in Python: backtests and closed-form Sharpe ratios"
 html_short_title = "trendfollowing"
 
 
