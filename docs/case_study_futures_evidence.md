@@ -2,26 +2,28 @@
 myst:
   html_meta:
     description: >-
-      Case study of the futures evidence of Sepp and Lucic (2026): grid backtests of the European,
-      American and TSMOM systems on 84 contracts, the comparison with the SG Trend Index, the
-      attribution of realised Sharpe ratios to sample autocorrelation and drift, and the skewness
-      of aggregated returns, with the study design, the configuration in package terms and what
-      the study does and does not show.
+      The Science and Practice of Trend-Following Systems compares European, American and
+      time-series momentum strategies on 84 futures against the SG Trend Index.
 ---
 
-# The futures evidence of Sepp and Lucic (2026)
+# Trend-following across 84 futures: the Sepp–Lucic study
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-10-01](https://github.com/ArturSepp/TrendFollowingSystems/commit/0bb930e9aba0b2c7d7a1dccbb26b05e3b77358c3)*
 
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-This case study reports the empirical section of *The Science and Practice of Trend-Following
-Systems* (Sepp and Lucic, 2026, Section 7) in the terms of this package: the study design, the
-configuration of the three systems, the results as the paper states them, and what the evidence
-does and does not establish. The paper's numbers are quoted with their design and are not
-recomputed here; the Python block builds the study's configuration and demonstrates its central
-mechanism on synthetic data.
+<a id="the-futures-evidence-of-sepp-and-lucic-2026"></a>
+
+In *The Science and Practice of Trend-Following Systems*, Sepp and Lucic (2026, Section 7)
+compare European, American and time-series momentum strategies on 84 futures contracts. From
+31 December 1999 to 10 July 2026, the three strategies had an average correlation of 0.80 with
+the SG Trend Index at matched lookbacks. The American system traded less frequently and incurred
+about half the turnover and trading costs of the other two systems.
+
+The [benchmark comparison](#comparison-with-the-sg-trend-index) reports the paper’s historical
+results. The example below uses synthetic data to demonstrate how the authors attribute a
+strategy’s realised Sharpe ratio to autocorrelation and drift.
 
 ## Overview
 
