@@ -2,17 +2,18 @@
 myst:
   html_meta:
     description: >-
-      Choose and backtest the European, American and TSMOM reference systems of trendfollowing:
-      position rules, the common input and output contract, costs, volatility targeting, caps,
-      warmup, timing, external data and the verification catalogue.
+      Compare European, American and time-series momentum rules, then run an offline Python
+      backtest of the European strategy on four synthetic futures contracts.
 ---
 
-# Compare and backtest the three systems
+# Backtest three trend-following strategies in Python
 
 *Author: [Artur Sepp](https://github.com/ArturSepp) / First recorded: [2026-08-17](https://github.com/ArturSepp/TrendFollowingSystems/commit/2e9ee625ba6b396bea03e17cb853a6bfd78aab72)*
 
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
+
+<a id="compare-and-backtest-the-three-systems"></a>
 
 Each system has its own handbook chapter: [European](european_system.md),
 [American](american_system.md) and [time-series momentum](tsmom_system.md).
@@ -24,17 +25,42 @@ runner by comparing its defaults.
 
 ## Choose the system
 
+The American implementation's `true_range` is the rolling mean absolute one-day price change,
+not an OHLC high-low true range. Its entry threshold and trailing stop are expressed in multiples
+of that scale. TSMOM first averages signed daily normalized returns into blocks of
+`num_ra_returns`, then averages `num_periods` blocks. The European signal may use one long EWMA
+or the variance-preserving difference between a long and a short EWMA.
+
 | System | Position rule | Main interface | Use it when |
 |---|---|---|---|
 | European | continuous EWMA weights from a variance-preserving filter of volatility-normalized returns | `trendfollowing.systems.european.run_european_tf_system` | You want the continuous system behind the package's closed-form expected-return, Sharpe, skewness, and turnover results. |
 | American | binary direction from a fast/slow price crossover, with an ATR entry buffer and ATR trailing stops | `trendfollowing.systems.american.run_american_system` | You want a stateful, Turtle-style entry and exit rule whose position size is fixed when the trade opens. |
 | TSMOM | TSMOM signs of volatility-normalized period returns, averaged over multiple periods | `trendfollowing.systems.tsmom.run_tsmom_system` | You want a time-series-momentum rule based on the direction of several trailing return blocks rather than an EWMA crossover. |
 
-The American implementation's `true_range` is the rolling mean absolute one-day price change,
-not an OHLC high-low true range. Its entry threshold and trailing stop are expressed in multiples
-of that scale. TSMOM first averages signed daily normalized returns into blocks of
-`num_ra_returns`, then averages `num_periods` blocks. The European signal may use one long EWMA
-or the variance-preserving difference between a long and a short EWMA.
+## Run the offline backtest
+
+The [European-system example](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
+runs offline on four synthetic futures contracts. With TFS 2.0.0 installed, run this command
+from the repository checkout.
+
+```console
+python examples/backtest_european_system.py
+```
+
+It calls `trendfollowing.universe.generate_synthetic_data` and runs European LS(250,20)
+with a 33-day volatility span, a 63-day
+covariance span, a 15% portfolio volatility target, one-way costs and a 250-day warmup.
+
+```text
+sharpe       0.029
+an_vol       0.152
+an_return    0.004
+max_dd      -0.375
+```
+
+These are synthetic results after costs and before fees. Sharpe uses annualized
+arithmetic simple returns, zero cash-rate subtraction and sample standard deviation
+(`ddof=1`). The script saves `example_european_backtest.png` in the current directory.
 
 ## Common input and output contract
 
@@ -126,30 +152,6 @@ Set `TF_RESOURCE_PATH` to an external folder with the four licensed CSVs describ
 reads the folder at call time and returns prices, aligned volume costs, benchmark
 levels, metadata and asset-group order. You can also pass prices and costs directly
 to a runner. Paper comparisons require the original 60/40 and SG Trend benchmarks.
-
-## Run the offline backtest
-
-[`examples/backtest_european_system.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
-is the maintained reusable example. With TFS 2.0.0 installed, run it from the checkout.
-
-```console
-python examples/backtest_european_system.py
-```
-
-It calls `trendfollowing.universe.generate_synthetic_data` and runs European LS(250,20)
-on four simulated contracts. The example uses a 33-day volatility span, a 63-day
-covariance span, a 15% portfolio volatility target, one-way costs and a 250-day warmup.
-
-```text
-sharpe       0.029
-an_vol       0.152
-an_return    0.004
-max_dd      -0.375
-```
-
-These are synthetic results after costs and before fees. Sharpe uses annualized
-arithmetic simple returns, zero cash-rate subtraction and sample standard deviation
-(`ddof=1`). The script saves `example_european_backtest.png` in the current directory.
 
 ## Verification catalog
 
