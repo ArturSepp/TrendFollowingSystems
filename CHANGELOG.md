@@ -5,6 +5,12 @@ All notable changes to trendfollowing are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Require Python 3.11.5 or newer so dependency updates can resolve QIS 6.1 and later.
+
 ## [2.0.0] - 2026-12-05
 
 ### Breaking data change

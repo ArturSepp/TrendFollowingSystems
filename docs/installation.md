@@ -21,7 +21,7 @@ verification run without market data.
 ## Install from PyPI or source
 
 Install from PyPI with `python -m pip install trendfollowing==2.0.0`.
-To install from source, run the following command in the repository root.
+To install from source, use Python 3.11.5 or newer and run the following command in the repository root.
 
 ```console
 python -m pip install .
