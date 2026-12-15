@@ -75,7 +75,7 @@ engine; portfolio analytics and reporting are delegated to `qis`, option-chain w
 ## Installation
 
 Install version 2.0.0 from PyPI with `python -m pip install trendfollowing==2.0.0`.
-To install from source, run the following command in the repository root.
+To install from source, use Python 3.11.5 or newer and run the following command in the repository root.
 
 ```bash
 python -m pip install .

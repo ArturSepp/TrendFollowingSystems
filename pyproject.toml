@@ -9,7 +9,7 @@ description = "Closed-form trend-following analytics, reference system implement
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 authors = [
     {name = "Artur Sepp", email = "artursepp@gmail.com"},
     {name = "Vladimir Lucic"},

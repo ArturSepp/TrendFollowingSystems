@@ -187,7 +187,8 @@ def test_python_and_pillow_requirements_exclude_vulnerable_fallback():
     for python_requirement in (project['requires-python'], installed['Requires-Python']):
         supported = SpecifierSet(python_requirement)
         assert '3.10' not in supported
-        assert '3.11' in supported
+        assert '3.11.4' not in supported
+        assert '3.11.5' in supported
 
     for requirements in (project['dependencies'], installed.get_all('Requires-Dist')):
         pillow = next(Requirement(item) for item in requirements
