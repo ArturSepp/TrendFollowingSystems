@@ -7,11 +7,12 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-19
+
 ### Added
 
-- A Documentation PDF workflow builds the handbook PDF with TeX Live and xelatex when the
-  documentation or package changes. It is not a required check yet, and Read the Docs offers
-  no PDF until the workflow passes.
+- A Documentation PDF workflow builds the handbook with TeX Live and XeLaTeX and uploads
+  the PDF as a GitHub Actions artifact.
 
 ### Changed
 
@@ -26,8 +27,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `trendfollowing.local_path.get_paths` in the API reference, and labelled `generate_data` as a
   maintainer utility that needs private packages. The documentation tests now require every
   public function or class of the package modules, not only the top-level exports.
-- Separated the Python requirement of the PyPI 2.0.0 release (3.11) from that of the `main`
-  source (3.11.5) on the installation page, and led the landing page with the PyPI install.
+- Updated the PyPI installation instructions and the quickstart checks to enforce the
+  Python 3.11.5 minimum, including the patch version.
 - Corrected the skewness master-curve ceiling in the `analytics.skewness` module docstring to
   2.4104 and removed the handbook caveat about the old value. No computed value changes.
 - Rendered the documentation sidebar as a navigation landmark, so screen readers can reach it

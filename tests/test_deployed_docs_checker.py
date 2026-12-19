@@ -91,9 +91,9 @@ def test_robots_validator_rejects_project_exclusion() -> None:
 
 def _quickstart_html() -> str:
     return """<main><article>
-<p>Verified setup: <strong>trendfollowing 2.0.0</strong> on <strong>Python 3.11</strong>.</p>
+<p>Verified setup: <strong>trendfollowing 2.0.1</strong> on <strong>Python 3.11.5</strong>.</p>
 <p>Requires patched Pillow 13.0.0 or newer.</p>
-<pre>python -m pip install <span>"trendfollowing==2.0.0"</span>
+<pre>python -m pip install <span>"trendfollowing==2.0.1"</span>
 Invoke-WebRequest 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/e5b5318fae456cf11b12eff068fff72e9f76f0a9/examples/quickstart.py'
 python quickstart.py</pre>
 </article></main>"""
@@ -108,7 +108,7 @@ def test_quickstart_audit_accepts_syntax_highlighting_and_current_source() -> No
     assert f'Python {audit.QUICKSTART_PYTHON}' in source
     assert f'Pillow {audit.QUICKSTART_PILLOW} or newer' in source
     assert audit.QUICKSTART_SCRIPT in source
-    assert 'trendfollowing==1.4.0' not in source
+    assert 'trendfollowing==2.0.0' not in source
 
 
 def test_quickstart_audit_accepts_distinct_latest_and_stable_versions(monkeypatch) -> None:
@@ -125,10 +125,12 @@ def test_quickstart_audit_accepts_distinct_latest_and_stable_versions(monkeypatc
 
 
 @pytest.mark.parametrize(('old', 'new', 'error_fragment'), [
-    ('trendfollowing 2.0.0', 'trendfollowing 1.3.1', 'setup'),
-    ('Python 3.11', 'Python 3.12', 'setup'),
-    ('trendfollowing==2.0.0', 'trendfollowing==1.3.1', 'install'),
-    ('trendfollowing==2.0.0', 'trendfollowing', 'install'),
+    ('trendfollowing 2.0.1', 'trendfollowing 1.3.1', 'setup'),
+    ('Python 3.11.5', 'Python 3.12', 'setup'),
+    ('Python 3.11.5', 'Python 3.11', 'setup'),
+    ('Python 3.11.5', 'Python 3.11.4', 'setup'),
+    ('trendfollowing==2.0.1', 'trendfollowing==1.3.1', 'install'),
+    ('trendfollowing==2.0.1', 'trendfollowing', 'install'),
     ('Pillow 13.0.0', 'Pillow 12.3.0', 'Pillow'),
     ('e5b5318fae456cf11b12eff068fff72e9f76f0a9', 'main', 'script'),
     ('e5b5318fae456cf11b12eff068fff72e9f76f0a9',
@@ -141,14 +143,14 @@ def test_quickstart_audit_rejects_stale_instructions(old, new, error_fragment) -
 
 def test_correct_sidebar_cannot_mask_stale_quickstart_or_extra_old_command() -> None:
     current = _quickstart_html()
-    stale = current.replace('trendfollowing==2.0.0', 'trendfollowing==1.3.1')
+    stale = current.replace('trendfollowing==2.0.1', 'trendfollowing==1.3.1')
     html = '<aside>' + current.replace('<main>', '').replace('</main>', '') + '</aside>'
     errors = audit.validate_quickstart(parse_html(html + stale))
     assert any('install' in error for error in errors)
     conflicting = current.replace('</pre>', '\npython -m pip install trendfollowing==1.3.1</pre>')
     assert any('install' in error for error in audit.validate_quickstart(parse_html(conflicting)))
-    same_command = current.replace('trendfollowing==2.0.0',
-                                   'trendfollowing==2.0.0 trendfollowing==1.3.1')
+    same_command = current.replace('trendfollowing==2.0.1',
+                                   'trendfollowing==2.0.1 trendfollowing==1.3.1')
     assert any('install' in error for error in audit.validate_quickstart(parse_html(same_command)))
     bad_floor = current.replace('</article>', '<p>The package supports Python 3.10.</p></article>')
     assert any('setup' in error for error in audit.validate_quickstart(parse_html(bad_floor)))
@@ -162,7 +164,7 @@ def test_live_audit_checks_both_channels_and_cli_fails_on_stale_content(monkeypa
         visited.append(url)
         html = _quickstart_html()
         if '/stable/' in url:
-            html = html.replace('trendfollowing==2.0.0', 'trendfollowing==1.3.1')
+            html = html.replace('trendfollowing==2.0.1', 'trendfollowing==1.3.1')
         return audit.FetchResult(url, url, 200, {'content-type': 'text/html'}, html)
 
     monkeypatch.setattr(audit, '_fetch', fetch)
@@ -185,7 +187,7 @@ def test_quickstart_wait_rechecks_both_channels_and_fails_if_still_stale(
         visited.append(url)
         html = _quickstart_html()
         if '/stable/' in url and (not deployment_finishes or elapsed < 30):
-            html = html.replace('trendfollowing==2.0.0', 'trendfollowing==1.4.0')
+            html = html.replace('trendfollowing==2.0.1', 'trendfollowing==2.0.0')
         return audit.FetchResult(url, url, 200, {'content-type': 'text/html'}, html)
 
     monkeypatch.setattr(audit.time, 'monotonic', lambda: elapsed)
@@ -201,7 +203,7 @@ def test_quickstart_wait_rechecks_both_channels_and_fails_if_still_stale(
     if deployment_finishes:
         assert not stderr
     else:
-        assert f'{urls[1]}: install: expected every TFS command to pin 2.0.0' in stderr
+        assert f'{urls[1]}: install: expected every TFS command to pin 2.0.1' in stderr
 
 
 @pytest.mark.parametrize('failure', ['unavailable', 'redirect', 'not-html', 'status'])

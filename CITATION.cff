@@ -17,8 +17,8 @@ authors:
   - family-names: Lucic
     given-names: Vladimir
     affiliation: "Marex Solutions, London, and Imperial College London"
-version: "2.0.0"
-date-released: "2026-12-05"
+version: "2.0.1"
+date-released: "2026-12-19"
 license: MIT
 repository-code: "https://github.com/ArturSepp/TrendFollowingSystems"
 repository-artifact: "https://pypi.org/project/trendfollowing/"

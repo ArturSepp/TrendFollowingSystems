@@ -23,7 +23,7 @@ its series were built, the cost model the backtests apply, and the interface tha
 
 ## Overview
 
-TFS 2.0.0 excludes the historical files. Empirical replication requires a licensed
+Since version 2.0.0, TFS has excluded the historical files. Empirical replication requires a licensed
 copy of the study inputs in an external folder. Set `TF_RESOURCE_PATH` to that folder.
 For offline examples, `generate_synthetic_data()` creates four fictitious contracts and
 a synthetic 60/40 benchmark entirely in memory.

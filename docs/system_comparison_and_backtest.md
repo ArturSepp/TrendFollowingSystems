@@ -40,7 +40,7 @@ or the variance-preserving difference between a long and a short EWMA.
 ## Run the offline backtest
 
 The [European-system example](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/examples/backtest_european_system.py)
-runs offline on four synthetic futures contracts. With TFS 2.0.0 installed, run this command
+runs offline on four synthetic futures contracts. With TFS 2.0.1 installed, run this command
 from the repository checkout.
 
 ```console
