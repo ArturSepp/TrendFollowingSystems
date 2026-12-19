@@ -11,6 +11,14 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Require Python 3.11.5 or newer so dependency updates can resolve QIS 6.1 and later.
 
+### Fixed
+
+- Include negative annualised drift in AR(1), MA(1) and ARFIMA expected returns.
+  Equal positive and negative drifts now contribute equally.
+- Use 2,000 positive lags of the normalised autocorrelation for ARFIMA expected returns,
+  as in Section 5.1 of the paper. At zero fractional order, use the exact AR(1) formula.
+  The archived figure inputs retain the original analytic values.
+
 ## [2.0.0] - 2026-12-05
 
 ### Breaking data change
