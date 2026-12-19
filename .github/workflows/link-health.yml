@@ -27,6 +27,19 @@ jobs:
         run: >
           python tools/check_deployed_docs.py --quickstarts
           --wait-for-deploy ${{ github.event_name == 'push' && '600' || '0' }}
+  # The full audit cannot wait for a deployment, so it runs daily and on dispatch, not on push.
+  site:
+    name: Published TFS site (latest)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Audit priority pages, crawler controls, navigation and sitemap
+        run: python tools/check_deployed_docs.py
   links:
     if: github.event_name != 'push'
     uses: ./.github/workflows/docs.yml

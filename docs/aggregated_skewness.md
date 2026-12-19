@@ -247,9 +247,6 @@ Contract details:
   array.
 - `skewness_master_curve` raises `ValueError` for non-positive $x$.
 
-> **Pitfall.** The ceiling of the master curve is $6u(x^{\ast})\approx 2.410$. The module docstring
-> of `skewness.py` quotes 2.4143; the functions themselves compute the correct value.
-
 ## Interpretation and limitations
 
 - The closed form is exact under white noise. It is the leading order for weakly autocorrelated

@@ -7,12 +7,32 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- A Documentation PDF workflow builds the handbook PDF with TeX Live and xelatex when the
+  documentation or package changes. It is not a required check yet, and Read the Docs offers
+  no PDF until the workflow passes.
+
 ### Changed
 
 - Require Python 3.11.5 or newer so dependency updates can resolve QIS 6.1 and later.
+- Build the Read the Docs `latest` site from `uv.lock` with the `docs` extra, the same
+  environment as the CI documentation job, instead of resolving the newest dependency versions
+  at build time. `tests/test_readthedocs_config.py` guards the build commands.
 
 ### Fixed
 
+- Documented `trendfollowing.universe.generate_synthetic_data` and
+  `trendfollowing.local_path.get_paths` in the API reference, and labelled `generate_data` as a
+  maintainer utility that needs private packages. The documentation tests now require every
+  public function or class of the package modules, not only the top-level exports.
+- Separated the Python requirement of the PyPI 2.0.0 release (3.11) from that of the `main`
+  source (3.11.5) on the installation page, and led the landing page with the PyPI install.
+- Corrected the skewness master-curve ceiling in the `analytics.skewness` module docstring to
+  2.4104 and removed the handbook caveat about the old value. No computed value changes.
+- Rendered the documentation sidebar as a navigation landmark, so screen readers can reach it
+  and `tools/check_deployed_docs.py` no longer reports missing navigation. The External
+  documentation health workflow now runs that full audit daily and on dispatch.
 - Include negative annualised drift in AR(1), MA(1) and ARFIMA expected returns.
   Equal positive and negative drifts now contribute equally.
 - Use 2,000 positive lags of the normalised autocorrelation for ARFIMA expected returns,

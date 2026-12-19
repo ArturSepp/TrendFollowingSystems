@@ -28,8 +28,8 @@ data. Portfolio analytics and reporting use [qis](https://github.com/ArturSepp/Q
 
 ## Start here
 
-1. [Install trendfollowing](installation.md). The core installation command is
-   `python -m pip install .` from a source checkout.
+1. [Install trendfollowing](installation.md) from PyPI with
+   `python -m pip install trendfollowing`, or run `python -m pip install .` in a source checkout.
 2. Run the offline [quickstart](quickstart.md): two closed-form Sharpe ratios in a few lines, with
    their conventions stated.
 3. Keep [Notation and conventions](notation_and_conventions.md) at hand: the reserved symbols,

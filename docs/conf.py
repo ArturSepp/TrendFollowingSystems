@@ -93,7 +93,14 @@ latex_engine = "xelatex"
 latex_documents = [
     ("index", "trendfollowing.tex", "The trendfollowing handbook", author, "manual")
 ]
-latex_elements = {"papersize": "a4paper"}
+latex_elements = {
+    "papersize": "a4paper",
+    # MathJax understands these Markdown-safe comparison commands natively.
+    "preamble": r"""
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+""",
+}
 
 # Packages whose versions the footer names, with their usual spelling.
 BUILD_PACKAGES = {

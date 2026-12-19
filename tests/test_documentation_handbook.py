@@ -3,13 +3,15 @@
 These tests enforce the mechanical rules of docs/documentation_standard.md: page metadata and
 bylines, the section order of methodology chapters and the case study, the eight-row convention
 card, references copied verbatim from the single bibliography, a toctree that lists every page
-once, API coverage of the top-level exports, cross-references that resolve, GitHub-portable
+once, API coverage of the top-level exports and of every public module object, cross-references
+that resolve, GitHub-portable
 mathematics and figures drawn only from the approved manuscript figures.
 """
 
 from pathlib import Path
 import importlib
 import inspect
+import pkgutil
 import re
 
 import pytest
@@ -183,6 +185,33 @@ def test_api_reference_covers_every_top_level_export() -> None:
     assert exports
     for name in exports:
         assert f"trendfollowing.{name}" in api, name
+
+
+def public_modules() -> list[str]:
+    """Every importable trendfollowing module except the source-adjacent development runners."""
+    names = [module.name for module in pkgutil.walk_packages(tf.__path__, "trendfollowing.")]
+    return ["trendfollowing"] + [name for name in names if ".run_local" not in name]
+
+
+def test_api_reference_covers_every_public_module_object() -> None:
+    """A public function or class defined in any module needs an autodoc entry.
+
+    Objects are matched by identity, so an entry under a top-level re-export such as
+    ``trendfollowing.sharpe_ar1`` covers the defining module's object as well.
+    """
+    documented = set()
+    for target in autodoc_targets():
+        module_name, _, attribute = target.rpartition(".")
+        documented.add(id(getattr(importlib.import_module(module_name), attribute)))
+    missing = []
+    for module_name in public_modules():
+        module = importlib.import_module(module_name)
+        for name, value in vars(module).items():
+            if name.startswith("_") or inspect.ismodule(value) or not callable(value):
+                continue
+            if getattr(value, "__module__", None) == module_name and id(value) not in documented:
+                missing.append(f"{module_name}.{name}")
+    assert not missing, missing
 
 
 def test_api_targets_import() -> None:

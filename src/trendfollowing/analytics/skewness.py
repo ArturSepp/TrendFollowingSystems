@@ -8,7 +8,7 @@ Var[F_T] = T exactly (strategy returns are serially uncorrelated under white noi
 ewma filter (w_h = sqrt(1-nu^2) nu^{h-1}, R_S(h) = nu^h) gives the closed form
 skew(T) = 6 nu [T(1-nu^2) - 1 + nu^{2T}] / ((1-nu^2)^{3/2} T^{3/2})
 master curve: skew ~ 6 nu u(x) with x = (1-nu^2) T and u(x) = (x-1+exp(-x))/x^{3/2},
-peak at x* = 2.1491 (root of 2x(1-exp(-x)) = 3(x-1+exp(-x))), ceiling 6 u(x*) = 2.4143
+peak at x* = 2.1491 (root of 2x(1-exp(-x)) = 3(x-1+exp(-x))), ceiling 6 u(x*) = 2.4104
 reference: Sepp, A. and Lucic, V., The Science and Practice of Trend-Following Systems,
 https://ssrn.com/abstract=3167787
 """

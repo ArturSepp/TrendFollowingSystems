@@ -1,0 +1,6 @@
+{#- Furo renders the sidebar tree in a plain div, which gives the site no navigation landmark.
+    Screen readers then cannot jump to it, and tools/check_deployed_docs.py reports "missing
+    server-rendered navigation". The nav element keeps Furo's class, so its styles still apply. -#}
+<nav class="sidebar-tree" aria-label="Main navigation">
+  {{ furo_navigation_tree }}
+</nav>

@@ -132,6 +132,20 @@ also fail it. Each request has a timeout and bounded retries. The expected relea
 recorded in the `QUICKSTART_*` constants in `tools/check_deployed_docs.py`; advance those values
 with a verified released quickstart and align both published channels before accepting the check.
 
+The same workflow also audits the published `latest` site daily and on manual dispatch. The audit
+covers the priority pages' titles, descriptions, canonical URLs, main content, robots directives
+and navigation landmark, plus `robots.txt` and the sitemap. It cannot wait for a deployment, so
+push runs skip it. Run it locally with:
+
+```console
+python tools/check_deployed_docs.py
+```
+
+The **Documentation PDF** workflow builds the handbook PDF with TeX Live, xelatex, latexmk and
+xindy on pull requests and pushes that change the documentation or the package. It uploads the
+PDF and the LaTeX log as an artifact. Add `formats: [pdf]` to `.readthedocs.yaml` only after
+this workflow passes on `main`.
+
 ## Pull requests
 
 - Keep one focused topic per pull request.
