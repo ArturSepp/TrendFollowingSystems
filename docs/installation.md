@@ -2,9 +2,9 @@
 myst:
   html_meta:
     description: >-
-      Install trendfollowing from source, with supported Python versions, runtime dependencies including
-      qis, external futures data, the documentation extra, a development checkout with the
-      test and lint groups, and a one-line check of the installation.
+      Install trendfollowing from PyPI or source, with supported Python versions, runtime
+      dependencies including qis, external futures data, the documentation extra, a development
+      checkout with the test and lint groups, and a one-line check of the installation.
 ---
 
 # Installation
@@ -20,15 +20,22 @@ verification run without market data.
 
 ## Install from PyPI or source
 
-Install from PyPI with `python -m pip install trendfollowing==2.0.0`.
-To install from source, use Python 3.11.5 or newer and run the following command in the repository root.
+The released version on PyPI is 2.0.0. It requires Python 3.11 or newer and patched
+Pillow 13.0.0 or newer:
+
+```console
+python -m pip install trendfollowing==2.0.0
+```
+
+The source on `main` can be ahead of the latest release. Its `pyproject.toml` currently
+requires Python 3.11.5 or newer. To install the source, run the following command in the
+repository root:
 
 ```console
 python -m pip install .
 ```
 
-The distribution and import names are both `trendfollowing`. Version 2.0.0 requires
-Python 3.11 or newer and patched Pillow 13.0.0 or newer. Earlier releases retain the
+The distribution and import names are both `trendfollowing`. Earlier releases retain the
 requirements in their package metadata. Continuous integration runs Linux on Python 3.11 to 3.14
 and Windows and macOS on 3.12; Read the Docs builds with Python 3.12.
 

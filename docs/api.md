@@ -18,8 +18,9 @@ package top level, as listed in
 [`src/trendfollowing/__init__.py`](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/src/trendfollowing/__init__.py);
 systems, processes, the data layer and the backtest helpers are imported from their modules.
 Every object below is explained in exactly one handbook chapter, and the sections follow the order
-of the sidebar. `tests/test_documentation_handbook.py` checks that every top-level export appears
-here. The docstrings are plain-text formula notes and are shown verbatim.
+of the sidebar. `tests/test_documentation_handbook.py` checks that every top-level export and
+every public function or class of the package modules appears here. The docstrings are
+plain-text formula notes and are shown verbatim.
 
 Portfolio performance analytics, factsheets and reporting belong to
 [qis](https://github.com/ArturSepp/QuantInvestStrats), rather than to a parallel API in this
@@ -191,14 +192,26 @@ Explained in [Time-series momentum](tsmom_system.md).
 
 Explained in [The futures universe and cost schedule](futures_universe_and_costs.md).
 
+`generate_synthetic_data` builds the offline teaching panel. `load_data` reads licensed
+historical CSVs from `TF_RESOURCE_PATH` and returns the same five objects in the same order.
+
 ```{eval-rst}
+.. autofunction:: trendfollowing.universe.generate_synthetic_data
 .. autofunction:: trendfollowing.universe.load_data
 .. autofunction:: trendfollowing.universe.get_costs
-.. autofunction:: trendfollowing.universe.generate_data
 .. autofunction:: trendfollowing.local_path.get_universe_data_path
 .. autofunction:: trendfollowing.local_path.get_resource_path
 .. autofunction:: trendfollowing.local_path.get_papers_data_path
 .. autofunction:: trendfollowing.local_path.get_output_path
+.. autofunction:: trendfollowing.local_path.get_paths
+```
+
+Maintainer utility: `generate_data` regenerates the licensed CSVs from Bloomberg. It imports a
+private data package and `bbg_fetch`, neither of which `trendfollowing` declares, so it does not
+run from a public installation.
+
+```{eval-rst}
+.. autofunction:: trendfollowing.universe.generate_data
 ```
 
 ## Realised Sharpe ratios and their comparison

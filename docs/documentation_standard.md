@@ -81,7 +81,8 @@ page keeps the author-only byline until commit evidence exists.
   verbatim, optionally followed by a sentence on what the work contributes, and it includes the
   trendfollowing software citation. Each DOI is checked against its Crossref record before it is
   added; entries without a DOI carry `[pending publisher check]` until checked.
-- **API coverage.** Every top-level export of `trendfollowing` appears in the
+- **API coverage.** Every top-level export of `trendfollowing`, and every public function or class
+  defined in a package module other than the `run_local` development runners, appears in the
   [API reference](api.md), which documents each object in the section of the chapter that explains
   it. Chapters link to it with `{py:func}` and `{py:class}` roles, which the strict build resolves.
 - **Spelling.** Prose uses British spelling; Python names keep their published American spelling.
