@@ -11,6 +11,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from tools.check_deployed_docs import parse_html
+
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = REPOSITORY_ROOT / "docs"
@@ -77,7 +79,8 @@ def test_built_pages_carry_short_titles_one_description_and_a_page_sitemap(
     """Build two pages with the site's templates, metadata and sitemap settings.
 
     Furo would otherwise end every title with the full ``html_title``, a site-wide description
-    would sit beside each page's own, and the sitemap would list the noindex search page.
+    would sit beside each page's own, the sitemap would list the noindex search page, and the
+    sidebar would have no navigation landmark for the deployed audit or for screen readers.
     """
     for module in ("sphinx", "furo", "myst_parser", "sphinx_sitemap"):
         pytest.importorskip(module)
@@ -140,11 +143,15 @@ def test_built_pages_carry_short_titles_one_description_and_a_page_sitemap(
         ("index", settings["html_title"]),
         ("method", f"The European system - {settings['project']}"),
     ):
-        head = (output / f"{name}.html").read_text(encoding="utf-8").split("</head>")[0]
+        page = (output / f"{name}.html").read_text(encoding="utf-8")
+        head = page.split("</head>")[0]
         assert re.findall(r"<title>(.*?)</title>", head) == [title]
         parser = Head()
         parser.feed(head)
         assert parser.descriptions == [descriptions[name]]
+        # The same parser that audits the published site must find the sidebar landmark.
+        assert parse_html(page).has_navigation, name
+        assert '<nav class="sidebar-tree" aria-label="Main navigation">' in page, name
     sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
     assert sorted(re.findall(r"<loc>(.*?)</loc>", sitemap)) == [
         f"{CANONICAL_DOCS_URL}index.html",
