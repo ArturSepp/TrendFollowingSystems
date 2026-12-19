@@ -2,7 +2,7 @@
 myst:
   html_meta:
     description: >-
-      Install trendfollowing 2.0.0 from PyPI and compute two closed-form Sharpe ratios offline,
+      Install trendfollowing 2.0.1 from PyPI and compute two closed-form Sharpe ratios offline,
       AR(1) and ARFIMA, with the 260-day, zero-drift, single-filter conventions stated.
 ---
 
@@ -13,7 +13,7 @@ myst:
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-## Run from the 2.0.0 checkout
+## Run from the 2.0.1 checkout
 
 For the version without historical market files, run these commands from the checkout.
 
@@ -27,30 +27,28 @@ The examples in this checkout use closed forms or synthetic data.
 
 ## Install from PyPI
 
-You can install **trendfollowing 2.0.0** on
-**Python 3.11** or newer and download just the standalone quickstart script.
+You can install **trendfollowing 2.0.1** on
+**Python 3.11.5** or newer and download just the standalone quickstart script.
 Use a fresh Python environment and run these PowerShell commands from a working
 directory outside the source checkout. The commands pin the package and script.
 
 ```powershell
 python --version
-python -m pip install "trendfollowing==2.0.0"
+python -m pip install "trendfollowing==2.0.1"
 python -c "from importlib.metadata import version; import trendfollowing as p; print(version('trendfollowing')); print('Pillow', version('Pillow')); print(p.__file__)"
 Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/e5b5318fae456cf11b12eff068fff72e9f76f0a9/examples/quickstart.py' -OutFile quickstart.py
 python quickstart.py
 ```
 
-The checks should report trendfollowing 2.0.0 and Pillow 13.0.0 or newer.
+The checks should report trendfollowing 2.0.1 and Pillow 13.0.0 or newer.
 The import path should point to the environment's `site-packages`.
 Installation and the script download need internet access. The calculation
 runs offline and may compile Numba kernels the first time.
 
-### Verified on Windows
+### Expected results
 
-On 5 December 2026, a clean PyPI install on **CPython 3.11.16** installed
-**trendfollowing 2.0.0** and **Pillow 13.0.0**, meeting the patched Pillow minimum.
-`pip check` reported no broken requirements. The published script ran outside the
-source checkout and produced these annualized Sharpe ratios:
+Run `python -m pip check` to check for broken requirements. The standalone script
+prints the installed version and the following annualized Sharpe ratios.
 
 | Model | Annualized Sharpe |
 | --- | ---: |

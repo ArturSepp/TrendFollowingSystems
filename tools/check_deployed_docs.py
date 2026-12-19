@@ -17,9 +17,9 @@ import xml.etree.ElementTree as ET
 
 DEFAULT_ROOT = "https://trendfollowingsystems.readthedocs.io/en/latest/"
 # Advance this contract only with a verified released quickstart and both deployed channels.
-QUICKSTART_VERSION = "2.0.0"
-STABLE_QUICKSTART_VERSION = "2.0.0"
-QUICKSTART_PYTHON = "3.11"
+QUICKSTART_VERSION = "2.0.1"
+STABLE_QUICKSTART_VERSION = "2.0.1"
+QUICKSTART_PYTHON = "3.11.5"
 QUICKSTART_PILLOW = "13.0.0"
 QUICKSTART_SCRIPT = (
     "https://raw.githubusercontent.com/ArturSepp/TrendFollowingSystems/"
@@ -211,14 +211,17 @@ def validate_quickstart(
     """Reject stale released setup claims and commands in the primary page content."""
     errors: list[str] = []
     setups = re.findall(
-        r"trendfollowing\s+([\w.]+)\s+on\s+Python\s+(\d+\.\d+)\b", document.primary_prose
+        r"trendfollowing\s+([\w.]+)\s+on\s+Python\s+(\d+\.\d+(?:\.\d+)?)\b",
+        document.primary_prose,
     )
     if not setups or set(setups) != {(expected_version, QUICKSTART_PYTHON)}:
         errors.append(
             f"setup: expected TFS {expected_version} on Python {QUICKSTART_PYTHON}; "
             f"found {setups!r}"
         )
-    python_floors = re.findall(r"(?:requires|supports) Python (\d+\.\d+)", document.primary_prose)
+    python_floors = re.findall(
+        r"(?:requires|supports) Python (\d+\.\d+(?:\.\d+)?)\b", document.primary_prose
+    )
     if any(floor != QUICKSTART_PYTHON for floor in python_floors):
         errors.append(f"setup: conflicting Python minimum {python_floors!r}")
     floors = re.findall(r"Pillow\s+([\d.]+)\s+or newer", document.primary_prose)

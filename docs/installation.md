@@ -14,17 +14,17 @@ myst:
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
-The 2.0.0 examples run offline on synthetic inputs. Historical backtests require
+The 2.0.1 examples run offline on synthetic inputs. Historical backtests require
 data licensed for your intended use. The analytical layer and Monte Carlo
 verification run without market data.
 
 ## Install from PyPI or source
 
-The released version on PyPI is 2.0.0. It requires Python 3.11 or newer and patched
+The released version on PyPI is 2.0.1. It requires Python 3.11.5 or newer and patched
 Pillow 13.0.0 or newer:
 
 ```console
-python -m pip install trendfollowing==2.0.0
+python -m pip install trendfollowing==2.0.1
 ```
 
 The source on `main` can be ahead of the latest release. Its `pyproject.toml` currently
