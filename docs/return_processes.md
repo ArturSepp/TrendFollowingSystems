@@ -277,7 +277,7 @@ np.testing.assert_allclose(arfima_paths.var(), gamma(0.8) / gamma(0.9) ** 2, ato
 | Quantity | Formula | trendfollowing entry point |
 |---|---|---|
 | Autocorrelation function | $\rho(m)$, $m=0,\dots,$ `n_lags`, for white noise, AR(1), ARFIMA(0,d,0) and ARFIMA(1,d,0) | `trendfollowing.population_acf(n_lags=250, phi=0.0, d=0.0)` |
-| Autocovariance, ARFIMA convention | $\gamma(m)$ with lag 0 set to zero; $\phi^m$ on the AR branch | `trendfollowing.power_autocorr(delta, phi=0.0, n=100)` |
+| Legacy lag sequence | Scaled correlations with lag 0 set to zero for nonzero $d$, and $\phi^m$ for AR(1) | `trendfollowing.power_autocorr(delta, phi=0.0, n=100)` |
 | Moving-average weights | $\psi_s$ of ARFIMA(1,d,0), unit sum of squares | `trendfollowing.analytics.autocorrelation.ma_weights(phi=0.0, d=0.0, n_lags=8000)` |
 | Process selector | white noise, AR(p), MA(q), ARFIMA | `trendfollowing.processes.path_engine.ProcessType` |
 | Path simulation | array of shape `(m_times, n_path)` | `trendfollowing.processes.path_engine.generate_paths(process_type, phi, ar_params, delta, n_path, m_times, mean, noise_std, dt)` |
@@ -306,11 +306,10 @@ Contract details:
   `trendfollowing.processes.path_engine.set_seed`; ARFIMA draws through SciPy from NumPy's global
   generator, seeded with `np.random.seed`.
 
-> **Pitfall.** `power_autocorr` has two conventions in one function: its AR branch returns the
-> autocorrelations $\phi^h$ with lag zero equal to one, and its ARFIMA branches return
-> autocovariances with lag zero set to zero, scaled by $\gamma(0)$ (or by $V_{\phi,d}$ with
-> $\phi\ne 0$). It is the input of `expected_pnl_arfima`, not an autocorrelation function. Use
-> `population_acf` for an autocorrelation function.
+> **Pitfall.** For nonzero $d$, `power_autocorr` sets lag zero to zero and scales the
+> positive-lag autocorrelations by $\Gamma(1-2d)/\Gamma(1-d)^2$ for every $\phi$.
+> Direct gamma evaluations can overflow at large lags. Use `population_acf` for
+> normalised autocorrelations with lag zero equal to one.
 
 ## Interpretation and limitations
 
