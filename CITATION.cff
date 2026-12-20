@@ -39,7 +39,7 @@ keywords:
   - futures
   - quantitative-finance
 preferred-citation:
-  type: article
+  type: unpublished
   title: "The Science and Practice of Trend-Following Systems"
   authors:
     - family-names: Sepp
@@ -52,7 +52,8 @@ preferred-citation:
   year: 2026
   month: 7
   doi: "10.48550/arXiv.2607.19497"
-  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3167787"
+  url: "https://arxiv.org/abs/2607.19497"
+  notes: "Working paper. The primary identifier refers to the arXiv version."
   identifiers:
     - type: doi
       value: "10.48550/arXiv.2607.19497"

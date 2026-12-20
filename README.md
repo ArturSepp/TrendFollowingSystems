@@ -375,15 +375,16 @@ them, so a replication should also cite the version it ran:
 ```
 
 ```bibtex
-@article{SeppLucic2026trendfollowing,
+@unpublished{SeppLucic2026trendfollowing,
   author        = {Sepp, Artur and Lucic, Vladimir},
   title         = {The Science and Practice of Trend-Following Systems},
   year          = {2026},
   eprint        = {2607.19497},
   archivePrefix = {arXiv},
   primaryClass  = {q-fin.ST},
-  note          = {SSRN: \url{https://ssrn.com/abstract=3167787}},
-  doi           = {10.2139/ssrn.3167787}
+  note          = {Working paper. SSRN version: DOI 10.2139/ssrn.3167787},
+  doi           = {10.48550/arXiv.2607.19497},
+  url           = {https://arxiv.org/abs/2607.19497}
 }
 ```
 
