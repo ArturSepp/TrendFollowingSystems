@@ -10,6 +10,7 @@ import sys
 from types import SimpleNamespace
 
 import pytest
+import yaml
 
 from tools.check_deployed_docs import parse_html
 
@@ -252,9 +253,6 @@ def test_pages_workflow_builds_checks_and_deploys_documentation() -> None:
         "uv sync --locked --extra docs",
         "python .github/oss_checks.py docs --working-tree",
         "python -m sphinx -E -W -b linkcheck docs docs/_build/linkcheck",
-        "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-        "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf",
-        "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
         "pages: read",
         "pages: write",
         "id-token: write",
@@ -263,3 +261,22 @@ def test_pages_workflow_builds_checks_and_deploys_documentation() -> None:
 
     for entry in required_contract:
         assert entry in workflow
+
+
+@pytest.mark.parametrize(
+    ("job", "action"),
+    [
+        ("docs", "actions/configure-pages"),
+        ("docs", "actions/upload-pages-artifact"),
+        ("deploy", "actions/deploy-pages"),
+    ],
+)
+def test_pages_action_pinned_to_full_commit(job: str, action: str) -> None:
+    """Dependabot can change the commit while the action and job stay fixed."""
+    path = REPOSITORY_ROOT / ".github" / "workflows" / "docs.yml"
+    steps = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"][job]["steps"]
+    uses = [step["uses"] for step in steps if "uses" in step]
+    matches = [ref for ref in uses if ref.partition("@")[0] == action]
+    assert matches, f"Missing {action} in {job}"
+    for ref in matches:
+        assert re.fullmatch(r"[0-9a-fA-F]{40}", ref.partition("@")[2]), ref
