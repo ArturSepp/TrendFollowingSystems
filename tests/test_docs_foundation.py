@@ -18,7 +18,6 @@ from tools.check_deployed_docs import parse_html
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = REPOSITORY_ROOT / "docs"
 CANONICAL_DOCS_URL = "https://trendfollowingsystems.readthedocs.io/en/latest/"
-DOCUMENTATION_URL = "https://trendfollowingsystems.readthedocs.io"
 
 
 def test_sphinx_configuration_uses_canonical_url_and_myst(monkeypatch) -> None:
@@ -222,7 +221,7 @@ def test_public_entry_points_use_the_canonical_docs_url() -> None:
     pyproject = (REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8")
     readme = (REPOSITORY_ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert f'Documentation = "{DOCUMENTATION_URL}"' in pyproject
+    assert f'Documentation = "{CANONICAL_DOCS_URL}"' in pyproject
     assert f"]({CANONICAL_DOCS_URL})" in readme
 
 
