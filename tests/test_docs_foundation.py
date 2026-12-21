@@ -253,7 +253,7 @@ def test_pages_workflow_builds_checks_and_deploys_documentation() -> None:
         "python .github/oss_checks.py docs --working-tree",
         "python -m sphinx -E -W -b linkcheck docs docs/_build/linkcheck",
         "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-        "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9",
+        "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf",
         "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
         "pages: read",
         "pages: write",
