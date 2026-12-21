@@ -7,6 +7,13 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [2.0.1.post1] - 2026-12-21
+
+### Fixed
+
+- Link directly to the [documentation](https://trendfollowingsystems.readthedocs.io/en/latest/) from PyPI.
+  This post-release leaves the public API, calculations and dependencies unchanged.
+
 ## [2.0.1] - 2026-12-19
 
 ### Added

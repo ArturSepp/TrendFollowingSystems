@@ -11,7 +11,7 @@ futures evidence in Python for quantitative researchers and practitioners**
 It is a research and replication library, not a broker integration or general-purpose execution
 engine; portfolio analytics and reporting are delegated to `qis`.
 
-**Install** `python -m pip install trendfollowing==2.0.1` · **Import** `trendfollowing` · **Status** Beta
+**Install** `python -m pip install trendfollowing==2.0.1.post1` · **Import** `trendfollowing` · **Status** Beta
 
 [![PyPI](https://img.shields.io/pypi/v/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
 [![Python](https://img.shields.io/pypi/pyversions/trendfollowing?style=flat-square)](https://pypi.org/project/trendfollowing/)
@@ -74,14 +74,14 @@ engine; portfolio analytics and reporting are delegated to `qis`, option-chain w
 
 ## Installation
 
-Install version 2.0.1 from PyPI with `python -m pip install trendfollowing==2.0.1`.
+Install version 2.0.1.post1 from PyPI with `python -m pip install trendfollowing==2.0.1.post1`.
 To install from source, use Python 3.11.5 or newer and run the following command in the repository root.
 
 ```bash
 python -m pip install .
 ```
 
-Version 2.0.1 requires Python >= 3.11.5, `qis` >= 5.0.9 and patched `Pillow` >= 13.0.0.
+Version 2.0.1.post1 requires Python >= 3.11.5, `qis` >= 5.0.9 and patched `Pillow` >= 13.0.0.
 Earlier releases retain the requirements in their package metadata.
 The analytical layer and the Monte Carlo verification run without any data.
 From 2.0.0, the wheel and source distribution exclude historical futures and benchmark data.
@@ -369,7 +369,7 @@ them, so a replication should also cite the version it ran:
   author  = {Sepp, Artur and Lucic, Vladimir},
   title   = {trendfollowing},
   year    = {2026},
-  version = {2.0.1},
+  version = {2.0.1.post1},
   url     = {https://github.com/ArturSepp/TrendFollowingSystems}
 }
 ```
