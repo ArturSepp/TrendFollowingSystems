@@ -7,10 +7,12 @@ import re
 import runpy
 import subprocess
 import sys
+import tomllib
 from types import SimpleNamespace
 
 import pytest
 import yaml
+from packaging.requirements import Requirement
 
 from tools.check_deployed_docs import parse_html
 
@@ -210,10 +212,14 @@ def test_docs_extra_and_ignored_build_output_are_declared() -> None:
     pyproject = (REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8")
     gitignore = (REPOSITORY_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
 
-    assert "docs = [" in pyproject
-    assert '"sphinx>=7.2"' in pyproject
-    assert '"myst-parser>=2.0"' in pyproject
-    assert '"sphinx-sitemap>=2.9"' in pyproject
+    docs = tomllib.loads(pyproject)["project"]["optional-dependencies"]["docs"]
+    tools = {req.name: req for req in map(Requirement, docs)}
+    assert {"docutils", "sphinx", "myst-parser", "sphinx-sitemap", "furo"} <= tools.keys()
+    assert "0.22.4" not in tools["docutils"].specifier
+    for req in tools.values():
+        assert req.marker is not None
+        assert not req.marker.evaluate({"python_version": "3.12"})
+        assert req.marker.evaluate({"python_version": "3.13"})
     assert "docs/_build/" in gitignore
 
 

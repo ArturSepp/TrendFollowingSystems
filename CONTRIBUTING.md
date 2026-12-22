@@ -91,7 +91,7 @@ are excluded from distributions and must not become test modules or public impor
 Build the documentation with the same warning gates used in CI:
 
 ```bash
-uv sync --locked --extra docs
+uv sync --python 3.13 --locked --extra docs
 uv run --no-sync python -m sphinx -E -W --keep-going -b html docs docs/_build/html
 uv run --no-sync python -m sphinx -E -W -b linkcheck docs docs/_build/linkcheck
 ```
