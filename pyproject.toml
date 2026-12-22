@@ -57,11 +57,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Sphinx 9.2 supports patched Docutils and requires Python 3.13 for documentation.
 docs = [
-    "sphinx>=7.2",
-    "furo>=2024.8.6",
-    "myst-parser>=2.0",
-    "sphinx-sitemap>=2.9",
+    "docutils>=0.23.1; python_version >= '3.13'",
+    "sphinx>=9.2; python_version >= '3.13'",
+    "furo>=2024.8.6; python_version >= '3.13'",
+    "myst-parser>=5.2.1; python_version >= '3.13'",
+    "sphinx-sitemap>=2.9; python_version >= '3.13'",
 ]
 
 [dependency-groups]
