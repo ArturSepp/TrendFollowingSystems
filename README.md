@@ -5,6 +5,8 @@
 Implemented in [trendfollowing](https://github.com/ArturSepp/TrendFollowingSystems).
 Software citation: [CITATION.cff](https://github.com/ArturSepp/TrendFollowingSystems/blob/main/CITATION.cff).
 
+[Publications and BibTeX](https://artursepp.github.io/ArturSepp/publications/?utm_source=github&utm_medium=readme&utm_campaign=TrendFollowingSystems&utm_content=publications) · [Research, talks and slides](https://artursepp.com/research/?utm_source=github&utm_medium=readme&utm_campaign=TrendFollowingSystems&utm_content=research)
+
 **Closed-form trend-following analytics, reference system implementations, and reproducible
 futures evidence in Python for quantitative researchers and practitioners**
 
