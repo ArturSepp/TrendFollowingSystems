@@ -50,7 +50,7 @@ The current source declares these runtime dependency floors:
 | matplotlib | 3.8 | figures of the examples and the replication |
 | Pillow | 13.0.0 | patched image processing used by matplotlib and qis |
 | statsmodels | 0.14.2 | statistical utilities |
-| [qis](https://github.com/ArturSepp/QuantInvestStrats) | 5.0.9 | EWMA recursions, returns, portfolio analytics and reporting |
+| [qis](https://github.com/ArturSepp/QuantInvestStrats) | 6.4.1 | EWMA recursions, returns, portfolio analytics and reporting |
 
 `trendfollowing` delegates performance statistics, factsheets and plotting to qis and does not
 reimplement them; cite [qis](https://github.com/ArturSepp/QuantInvestStrats/blob/main/CITATION.cff)

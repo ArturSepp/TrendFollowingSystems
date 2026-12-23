@@ -167,8 +167,11 @@ def test_installation_and_qis_floor_match_package_metadata():
     installation = readme.split('## Installation', 1)[1].split('## Quickstart', 1)[0]
 
     assert installation.index('pip install trendfollowing') < installation.index('git clone')
-    assert '"qis>=5.0.9"' in pyproject
-    assert '`qis` >= 5.0.9' in installation
+    dependencies = tomllib.loads(pyproject)['project']['dependencies']
+    qis = next(req for req in map(Requirement, dependencies) if req.name.lower() == 'qis')
+    floor, = qis.specifier
+    assert floor.operator == '>='
+    assert f'`qis` >= {floor.version}' in installation
 
 
 def test_citation_cff_date_released_is_a_date():
