@@ -53,7 +53,7 @@ dependencies = [
     "matplotlib>=3.8",
     "pillow>=13.0.0",
     "statsmodels>=0.14.2",
-    "qis>=5.0.9",
+    "qis>=6.4.1",
 ]
 
 [project.optional-dependencies]
