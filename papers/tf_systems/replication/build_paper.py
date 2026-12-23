@@ -1,5 +1,6 @@
 """Prepare and compile the approved manuscript assets outside the checkout."""
 
+from enum import Enum
 from pathlib import Path
 import shutil
 import subprocess
@@ -21,8 +22,14 @@ def prepare_build() -> Path:
     return destination
 
 
-def main() -> None:
+class Locals(Enum):
+    BUILD_PAPER = 1
+
+
+def run_local(local: Locals) -> None:
     """Run three pdflatex passes without overwriting the manuscript sources."""
+    if local is not Locals.BUILD_PAPER:
+        raise ValueError(f'Unknown local case: {local}')
     destination = prepare_build()
     for _ in range(3):
         subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode",
@@ -30,5 +37,5 @@ def main() -> None:
     print(destination / "TrendFollowing_PaperA_SIFIN_v1.pdf")
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    run_local(local=Locals.BUILD_PAPER)

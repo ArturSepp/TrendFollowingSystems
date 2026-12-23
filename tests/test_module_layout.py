@@ -232,7 +232,8 @@ def test_paper_replication_uses_the_shared_dispatcher_contract() -> None:
         if not _main_calls_run_local_directly(path):
             failures.append(f"{path.name}: main guard must contain only run_local(local=Locals.*)")
 
-    assert len(dispatcher_modules) == 14
+    assert {"build_paper.py", "cached_figures.py"} <= set(dispatcher_modules)
+    assert len(dispatcher_modules) == 16
     assert not failures, failures
 
 
