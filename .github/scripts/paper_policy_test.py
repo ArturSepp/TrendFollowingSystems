@@ -5,6 +5,7 @@ import io
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from check_paper_policy import check_artifacts, check_repository, git
@@ -36,6 +37,13 @@ class PaperPolicyTests(unittest.TestCase):
     def test_approved_bundle_passes(self) -> None:
         """Exact approved manuscript files and replication code are publishable."""
         self.assertEqual(check_repository(self.root), [])
+
+    def test_tracked_project_is_rejected(self) -> None:
+        """Simulate an indexed project without staging any private files."""
+        name = "projects/policy_probe/run.py"
+        names = [".gitignore", "papers/AGENTS.md", name]
+        with patch("check_paper_policy.selected_files", return_value=names):
+            self.assertIn(f"protected material is tracked: {name}", check_repository(self.root))
 
     def test_force_added_private_material_fails(self) -> None:
         """Ignore rules do not protect an already staged or force-added file."""

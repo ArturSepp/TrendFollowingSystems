@@ -3,6 +3,7 @@ prune src/trendfollowing/*/run_local
 prune src/trendfollowing/*/*/run_local
 prune src/trendfollowing/*/*/*/run_local
 prune papers
+prune projects
 prune agents
 prune resources
 prune src/trendfollowing/resources

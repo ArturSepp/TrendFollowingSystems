@@ -37,6 +37,7 @@ papers/tf_systems/private/
 # SSRN working-paper build - uploaded to SSRN, not carried in the repository
 papers/tf_systems/paper/TrendFollowing_PaperA_SSRN.*
 /agents/
+/projects/
 /papers/tf_diversification_long_run_2026
 /resources/papers/tf_diversification_long_run_2026
 

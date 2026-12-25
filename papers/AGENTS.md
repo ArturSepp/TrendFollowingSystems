@@ -1,5 +1,9 @@
 # Paper workspaces
 
+This contract covers manuscripts with a venue. Work before a venue belongs in
+the untracked `projects/` folder. Repository tests do not import from `papers/`
+or `projects/`. Each workspace keeps its tests in `replication/tests/`.
+
 This contract applies to TFS papers. Root AGENTS.md controls the prescribed
 external Python environment, numerical invariants and runtime configuration.
 

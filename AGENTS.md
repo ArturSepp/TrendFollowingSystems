@@ -149,6 +149,9 @@ not authorise adding those dependencies to core or importing them at package roo
 
 ## Paper workspace policy (TFS override)
 
+Follow `$oss-quant-stack` A7 for the distinction between manuscripts with a venue
+and work in `projects/`, and for the boundary between repository and workspace tests.
+
 - Follow `papers/AGENTS.md` for the six-section layout and publication rules.
   Only existing `tf_systems` source/figure/class exceptions remain approved;
   the reading PDF and SSRN source remain local. Companion workspaces stay ignored.
@@ -176,6 +179,7 @@ src/trendfollowing/
   run_local/   source-adjacent development runners; excluded from distributions
   backtests.py, universe.py
 resources/     ignored legacy local caches and compatibility documentation; not installed
+projects/      untracked working papers and research projects; never staged
 papers/        replication code for the paper (importable: papers.*)
 tests/         top-level test modules (test_*.py)
 examples/      runnable examples; kept at repository root

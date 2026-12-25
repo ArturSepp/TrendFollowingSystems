@@ -60,7 +60,7 @@ def protected(name: str) -> bool:
         "src", "trendfollowing", "resources", "futures"
     ]:
         return True
-    if lower[0] == "agents":
+    if lower[0] in {"agents", "projects"}:
         return True
     if lower[0] != "papers":
         return False
@@ -139,7 +139,8 @@ def check_artifacts(directory: Path) -> list[str]:
         for name in names:
             if name.lower().endswith(".csv") or "/resources/futures/" in name.lower():
                 errors.append(f"external data shipped in {path.name}: {name}")
-            if {part.casefold() for part in PurePosixPath(name).parts} & {"papers", "agents"}:
+            parts = {part.casefold() for part in PurePosixPath(name).parts}
+            if parts & {"papers", "agents", "projects"}:
                 errors.append(f"research workspace shipped in {path.name}: {name}")
     return errors
 
