@@ -9,7 +9,7 @@ Software citation: [CITATION.cff](../CITATION.cff).
 |---|---|
 | [tf_systems](tf_systems/README.md) | Existing approved LaTeX source, SIAM class, twelve figures, replication code and nine frozen caches; no tracked PDF |
 | `smart_diversification`, `smart_diversification_slides` | Local and ignored |
-| `layer_attribution_2026`, `tf_diversification_long_run_2026` | Local and ignored |
+| `tf_diversification_long_run_2026` | Local and ignored |
 | Other or future workspaces | Local until explicitly approved |
 
 The [paper contract](AGENTS.md) defines `paper/`, `drafts/`, `presentations/`,
