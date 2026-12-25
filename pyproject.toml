@@ -106,8 +106,8 @@ trendfollowing = ["settings.yaml"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--tb=short -q"
-# The repo root is on sys.path only so tests can import the non-installed papers.*
-# replication modules. tests/test_src_layout.py prevents this exception from masking
+# The repository root is on sys.path for paper tests run from the root.
+# Repository tests never import papers.*. tests/test_src_layout.py guards against
 # a legacy root trendfollowing/ package.
 pythonpath = ["."]
 

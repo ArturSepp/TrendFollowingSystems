@@ -180,8 +180,8 @@ src/trendfollowing/
   backtests.py, universe.py
 resources/     ignored legacy local caches and compatibility documentation; not installed
 projects/      untracked working papers and research projects; never staged
-papers/        replication code for the paper (importable: papers.*)
-tests/         top-level test modules (test_*.py)
+papers/        paper replication code and its tests in replication/tests/
+tests/         package tests (test_*.py)
 examples/      runnable examples; kept at repository root
 docs/          Sphinx/MyST documentation source; generated output stays untracked
 ```
@@ -199,14 +199,14 @@ uv run --no-sync python -m sphinx -E -W -b linkcheck docs docs/_build/linkcheck
 ```
 
 `[tool.pytest.ini_options] pythonpath = ["."]` puts the repository root on `sys.path`
-only so tests can import the non-installed `papers.*` replication modules under a bare
-`pytest` invocation. `tests/test_src_layout.py` prevents that exception from masking a
+for paper tests run from the root with `pytest papers/tf_systems/replication/tests -q`.
+Repository tests never import `papers.*`. `tests/test_src_layout.py` guards against a
 legacy root `trendfollowing/` package. Supported Python is >= 3.11; CI runs Linux 3.11–3.14
 plus Windows and macOS 3.12, separate verification, and built-artifact jobs.
 
 ## Conventions
 
-- Test files are named `test_*.py` and live in the top-level `tests/` directory. This is a
+- Package tests are named `test_*.py` and live in the top-level `tests/` directory. This is a
   deliberate deviation from the in-package `<subpackage>/tests/` layout the rest of the
   stack uses: this is a replication package, and a reviewer who downloads it should find
   the tests without first learning the package structure. Do not "fix" it to match a
