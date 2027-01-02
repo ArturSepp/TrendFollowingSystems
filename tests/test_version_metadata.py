@@ -198,9 +198,11 @@ def test_python_and_pillow_requirements_exclude_vulnerable_fallback():
                       if Requirement(item).name.lower() == 'pillow')
         assert pillow.marker is None
         assert '12.3.0' not in pillow.specifier
-        assert '13.0.0' in pillow.specifier
+        assert '13.0.0' not in pillow.specifier
+        assert '13.1.0' in pillow.specifier
+        assert distribution_version('Pillow') in pillow.specifier
 
     lock = tomllib.loads(REPO_ROOT.joinpath('uv.lock').read_text(encoding='utf-8'))
     pillow_versions = [item['version'] for item in lock['package'] if item['name'] == 'pillow']
     assert pillow_versions
-    assert all(Version(item) >= Version('13.0.0') for item in pillow_versions)
+    assert all(Version(item) >= Version('13.1.0') for item in pillow_versions)

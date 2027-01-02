@@ -20,11 +20,11 @@ verification run without market data.
 
 ## Install from PyPI or source
 
-The released version on PyPI is 2.0.1. It requires Python 3.11.5 or newer and patched
-Pillow 13.0.0 or newer:
+The released version on PyPI is 2.0.1. It requires Python 3.11.5 or newer.
+Install Pillow 13.1.0 or newer alongside it for the ImageMath security fix.
 
 ```console
-python -m pip install trendfollowing==2.0.1
+python -m pip install trendfollowing==2.0.1 "Pillow>=13.1.0"
 ```
 
 The source on `main` can be ahead of the latest release. Its `pyproject.toml` currently
@@ -48,7 +48,7 @@ The current source declares these runtime dependency floors:
 | scipy | 1.11 | special functions, filters and the test statistics |
 | numba | 0.59 | compiled path simulation and system state machines |
 | matplotlib | 3.8 | figures of the examples and the replication |
-| Pillow | 13.0.0 | patched image processing used by matplotlib and qis |
+| Pillow | 13.1.0 | image processing used by matplotlib and qis |
 | statsmodels | 0.14.2 | statistical utilities |
 | [qis](https://github.com/ArturSepp/QuantInvestStrats) | 6.4.1 | EWMA recursions, returns, portfolio analytics and reporting |
 

@@ -83,7 +83,7 @@ To install from source, use Python 3.11.5 or newer and run the following command
 python -m pip install .
 ```
 
-The current source requires Python >= 3.11.5, `qis` >= 6.4.1 and patched `Pillow` >= 13.0.0.
+The current source requires Python >= 3.11.5, `qis` >= 6.4.1 and `Pillow` >= 13.1.0.
 Earlier releases retain the requirements in their package metadata.
 The analytical layer and the Monte Carlo verification run without any data.
 From 2.0.0, the wheel and source distribution exclude historical futures and benchmark data.
